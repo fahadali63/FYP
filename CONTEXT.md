@@ -3,7 +3,7 @@
 Single source of truth for Fahad, Turab and any Claude session working on this repo.
 Read this first. At the end of every work session, add a line to the **Session log** and commit.
 
-Last updated: 13 Dec 2026
+Last updated: 13 Dec 2026 (02:00 PKT)
 
 ---
 
@@ -39,7 +39,7 @@ https://claude.ai/artifact/RmfWsKkVAJuUipECbr2izg
 
 ## 3. Decisions
 
-1. **Start from scratch.** FPro (Fahad's earlier Rhino/Grasshopper prototype) is reference code and lessons only. See `earlier_context.md`.
+1. **Start from scratch.** FPro (Fahad's earlier Rhino/Grasshopper prototype) is reference code and lessons only. See `earlier_context.md`. Its code (v0.3.1) is in `claude duet/FPro/`; its plain-Python geometry helpers can be borrowed, but the FYP engine lives in `src/`.
 2. **Stack for FYP 1: Python, no Rhino.** This replaces decision 1 in `earlier_context.md` (Rhino + Grasshopper). Reasons: no licence, examiners can open a web link, everything is free.
 3. **No AI model training.** No dataset of digitised Lahore layouts exists, and it is not needed. The method is rule-based layout generators plus an optimizer, which is also easier to defend in the viva.
 4. **Collaboration:** two separate Claude Pro accounts (Pro cannot share Claude Projects). This repo is the shared brain. Turab uses Claude Code on the repo; Fahad uses a Claude Project with this file and the rules PDF uploaded.
