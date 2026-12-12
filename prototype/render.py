@@ -166,5 +166,7 @@ def draw(D, P, rows, checks, rules, title, path, subtitle=""):
     for ok, txt in checks:
         side.text(0, yy, ("PASS  " if ok else "FAIL  ") + txt, fontsize=7.6, va="top",
                   color="#1e7b34" if ok else "#c0392b"); yy -= 0.02
+    if path is None:            # caller keeps the figure (PDF report, Streamlit)
+        return fig
     fig.savefig(path, dpi=110)
     plt.close(fig)

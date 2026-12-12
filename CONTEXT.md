@@ -3,7 +3,7 @@
 Single source of truth for Fahad, Turab and any Claude session working on this repo.
 Read this first. At the end of every work session, add a line to the **Session log** and commit.
 
-Last updated: 13 Dec 2026 (02:15 PKT)
+Last updated: 13 Dec 2026 (04:30 PKT)
 
 ---
 
@@ -105,17 +105,41 @@ Fahad's reviews of v0 (FPro grid) and v1 led to these **design decisions**, now 
 
 On the Serene land the generator now beats both human plans on plot count with more parks and as much public land. **The Test Area is still weak:** it is only about 700 ft wide and the entrance is on the long west side, so the civic centre takes most of the width and the angled north and east edges are left as green. Next step for narrow sites: a smaller civic centre at the T-junction near the entrance, plot rows along the long axis, and stretched plots on angled edges (`plot_size_flex.json`). Other gaps: commercial share low on the Serene site (2.5 %), labels of small utility parcels crowd, no curves or cul-de-sacs yet, no DXF / PDF export.
 
-### Suggested repo layout
+### 5.2 App and engine package (13 Dec, Turab's tasks)
+`streamlit run app.py` (setup in `README.md`). The package `src/fyp/` wraps the prototype so the app, optimizer, exports and tests share one entry point, `engine.generate(site, entrance, mix)`. New generators (cul-de-sac, loop, radial) plug in behind it.
+
+| Module | Does |
+|---|---|
+| `site.py` | KML / KMZ / GeoJSON loader, lon/lat → feet, kanal. Test Area: 272.3 kanal from both the GeoJSON and the KMZ |
+| `profit.py` | Revenue = rate per marla / 225 x actual plot area, plus premiums; dev cost from `tools/dev_cost.py` with the layout's real road area, road length, open space and perimeter; optional land cost |
+| `export.py` | DXF in feet (layers SITE, ROAD_*, PLOT_RESIDENTIAL, PLOT_COMMERCIAL, PARK, INSTITUTIONAL, HEALTH, RELIGIOUS, UTILITY, GRID_STATION, GRAVEYARD, plot numbers), 2-page PDF, plot schedule CSV with premiums and price per plot |
+| `optimizer.py` | Entrance sides x plot mix presets (balanced, small plots, mid-market, upmarket); rank: all checks pass, then profit, then plots |
+
+**Premium tests (Fahad to check):** corner = two neighbouring sides touch a road; park-facing = straight out from a road-facing side, a park is 15 to 70 ft away (across the street, not behind); boulevard = touches the main boulevard. Shops get "main road frontage" when within the 30 ft parking strip of the boulevard.
+
+**First profit results (peri-urban test prices, placeholder premiums, land cost not set):**
+
+| | Plots | Revenue | Dev cost | Profit before land |
+|---|---|---|---|---|
+| Test Area, west, balanced mix | 141 + 14 shops | Rs 77.2 cr | Rs 58.5 cr | Rs 18.7 cr (24 % margin) |
+| Test Area, west, upmarket mix (best of 4) | 146 | | | Rs 20.1 cr |
+| Serene site, real entrance | 588 + 29 shops | Rs 294.5 cr | Rs 119.6 cr | Rs 174.9 cr (59 %) |
+
+The Test Area margin is low because only 21 % of it is plots (narrow-site problem, §5.1). Land price is still the biggest missing input.
+
+### Repo layout
 ```
 CONTEXT.md            this file
-earlier_context.md    handoff from Fahad's earlier sessions (FPro, references)
-data/                 rules, prices, premiums, benchmarks (Fahad owns the content)
+README.md             how to run
+app.py                Streamlit app
+requirements.txt
+src/fyp/              site, engine, profit, export, optimizer
+prototype/            layout generator (hierarchy designer + plan + render)
+claude duet/FPro/     FPro plot engine used by prototype/plan.py
+data/                 rules, prices, premiums, sites (Fahad owns the content)
 docs/                 LDA rules PDF, reference scheme plans (PDF / DXF)
 tools/dev_cost.py     development cost model
-src/                  engine: site.py, rules.py, roads.py, blocks.py, landuse.py,
-                      plots.py, generators/, score.py, profit.py, export.py
-app.py                Streamlit app
-tests/                synthetic and irregular test sites
+tests/test_engine.py  smoke tests
 ```
 
 ## 6. Data files
@@ -255,7 +279,7 @@ Full notes in `docs/reference_layouts.md`. The short version:
 | Design score checklist with weights | Fahad | Day 5 |
 | ~~2 or 3 approved layout plans~~ Done (`docs/references/`) | Fahad | Done |
 | Replace dev cost unit rates with MRS or quote | Fahad + CA partner | FYP 2 |
-| Repo structure, requirements.txt, site loader | Turab | Day 1 |
+| ~~Repo structure, requirements.txt, site loader~~ Done (`src/fyp/`, `README.md`) | Turab | Done |
 | ~~Export Serene / Nafeeshan to DXF, get the boundary~~ Done (rebuilt by Claude) | Fahad | Done |
 | Pick the default plot size set from `data/plot_catalog.json` | Fahad | Day 2 |
 | ~~Confirm the Test Area access road~~ West side | Fahad | Done |
@@ -277,3 +301,4 @@ Full notes in `docs/reference_layouts.md`. The short version:
 - 2026-12-13 (02:30): Rebuilt the Serene / Nafeeshan boundary from the DXFs (`data/sites/serene_nafeeshan_site.geojson`); found the 524 kanal figure uses 272.25 sq ft marla (639.3 Lahore kanal); FPro baseline on it: 877 plots vs 571 (Serene) and 501 (Nafeeshan), with minimum amenities and 30 ft streets.
 - 2026-12-13 (03:00): Fahad rejected the FPro-style grid look. Built prototype v1 (`prototype/`): road hierarchy by Rule 10, civic core with roundabout, more parks and public / institutional land, LDA-style sheets for the Test Area (247 plots, 13/13 checks) and the Serene site (559 plots vs 571 human, 13/13 checks).
 - 2026-12-13 (03:40): Prototype v2 after Fahad's review: rectangular civic centre with specific parcels, compact roundabout, graveyard as one parcel, grid station separate in a far-end utilities cluster, society office at entrance, Test Area entrance west. Serene site 588 plots (beats 571 / 501), Test Area 141 plots (narrow-site problem logged).
+- 2026-12-13 (04:30, Turab): Built `src/fyp/` (site loader for KML / KMZ / GeoJSON, engine wrapper, profit with premiums and layout-based dev cost, DXF / PDF / CSV exports, optimizer over entrance sides and plot mixes), `app.py` (Streamlit: sample or uploaded site, one option or compare, downloads), `requirements.txt`, `README.md`, `tests/test_engine.py` (4 passing). Still open for Turab: narrow-site layout and road share (Test Area), cul-de-sac and loop generators (waiting on Fahad's cul-de-sac spec), radial plot rings, design score (waiting on Fahad's checklist), demo video.
