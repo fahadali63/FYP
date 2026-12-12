@@ -1,0 +1,40 @@
+FPro URBAN PLANNER
+Site: 639.3 kanal (12786 marla) | Private housing scheme (500 to 1000 kanal)
+Road widths: major 120 ft, local 30 ft
+
+AREA STATEMENT (Rule 9(l))
+Residential (plots)                   308.0 kanal   48.2%
+Commercial                             20.0 kanal    3.1%
+Open spaces (parks)                    46.0 kanal    7.2%
+Roads                                 196.0 kanal   30.7%
+Graveyard                              14.4 kanal    2.3%
+Public buildings                       28.0 kanal    4.4%
+Other (block remainders, edges)        26.8 kanal    4.2%
+
+PLOTS
+5 marla    546
+8 marla    185
+10 marla   98
+1 kanal    48
+Total      877
+Commercial plots: 40x60 ft: 24
+
+COMPLIANCE (LDA PHS Rules 2014, Rule 10)
+[PASS] Open space (parks) 7.2% (min 7%)
+[PASS] Graveyard 2.3% (min 2%)
+[PASS] Commercial 3.1% (max 10%)
+[PASS] Public buildings 4.4% (4% to 10%)
+[PASS] Major road 120 ft (min 120 ft)
+[PASS] Local roads 30 ft (min 30 ft)
+[PASS] Largest plot 1 kanal (max 2 kanal)
+[PASS] 3-5 marla plots 62.3% of plots (min 10%)
+Score: 8/8
+
+WARNINGS
+B30: road on one side only and 135 ft deep: a street on the other side would add a second row
+B41: too shallow (39 ft) for any plot size
+B45: road on one side only and 120 ft deep: a street on the other side would add a second row
+B47: too shallow (24 ft) for any plot size
+B48: too shallow (21 ft) for any plot size
+B50: too shallow (18 ft) for any plot size
+B51: too shallow (24 ft) for any plot size

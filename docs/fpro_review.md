@@ -39,5 +39,8 @@ Plots 52 to 57 % of site, roads 27 to 29 %, all 8 Rule 10 checks pass, no plot w
 - Leftover edge pieces (3.6 %) at the angled north and east edges, where stretched plots (`data/plot_size_flex.json`) would sell.
 - Missing checks: solid waste site, society office, chamfers, 30 ft commercial parking, low-cost flats.
 
+## Baseline on the benchmark site (Serene / Nafeeshan land, 639.3 Lahore kanal)
+877 residential plots (5 M 546, 8 M 185, 10 M 98, 1 K 48), residential 48.2 %, roads 30.7 %, all rules pass. Human designs on the same land: Serene 571, Nafeeshan 501. FPro gets more because it uses 30 ft streets, legal-minimum amenities and ignores the water course; see CONTEXT.md §6.4. Picture: `docs/benchmarks/serene_site_fpro_baseline.png`.
+
 ## Decision (13 Dec 2026): hybrid
 Turab starts by copying `rules.py`, `report.py` and parts of `planner.py` (block depth fitting, frontage check) into `src/` as a starting point and rewrites the rest. This saves about two days, which go into the non-grid generators, smart land-use placement, flexible plot sizes, profit and the web app. Either way, use the FPro baseline above as the benchmark.

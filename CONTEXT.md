@@ -104,6 +104,7 @@ tests/                synthetic and irregular test sites
 | `data/lda_phs_2014.json` | LDA PHS Rules 2014 (amended 2017): Rule 10 tiers, low-income quota, units, plot and commercial dimensions, road widths, plus `additional_requirements` (chamfers, solid waste, society office, commercial parking, place of worship) | Checked against the rules PDF |
 | `docs/rules/LDA_Private_Housing_Schemes_Rules_2014_amended_2017.pdf` | The rules themselves (53 pages) | Ready |
 | `data/sites/test_area.geojson` / `.kmz` | **FYP 1 demo site**, 272.3 kanal, lon/lat and local feet | Ready |
+| `data/sites/serene_nafeeshan_site.geojson` | **Benchmark site**: the real Serene / Nafeeshan boundary, rebuilt from both DXFs (99.6 % identical), feet | Ready |
 | `data/plot_size_flex.json` | How real plots stretch (measured from Serene and Nafeeshan DXFs) and the rule for the generator | Draft rule, Fahad to confirm |
 | `docs/references/biasain/dxf/` | Serene Residencia and Nafeeshan Ph-1 drawings as DXF (feet). Each file holds several design versions | Ready |
 | `docs/fpro_review.md` | What FPro v0.3.1 contains and its baseline on the demo site | Ready |
@@ -182,7 +183,23 @@ Rough sanity check (200 kanal, peri-urban prices, 45 % saleable): revenue about 
 | Residential plots | 571 (1.09 per kanal) | 501 |
 | Commercial plots | 48 | 81 |
 
-**Why this boundary matters:** running the generator on the exact land that two human teams designed gives a like-for-like result for the thesis validation ("on the same land the tool gets X plots against 571 and 501"). It does not block the demo; any approved scheme with a clean boundary would do. Target for the generator on this site: at least 571 residential plots with road share at or under 32 %. The DXFs are now in `docs/references/biasain/dxf/`, but the `Boundary` layer is drawn as many separate segments that do not close, and each file holds several design versions. To use it as a test site, Fahad draws one closed polyline round the approved boundary (PEDIT → Join) on a layer named `SITE` and re-exports.
+**Why this boundary matters:** running the generator on the exact land that two human teams designed gives a like-for-like result for the thesis validation ("on the same land the tool gets X plots against 571 and 501"). It does not block the demo; any approved scheme with a clean boundary would do. Target for the generator on this site: at least 571 residential plots with road share at or under 32 %. The boundary is now rebuilt from the DXFs: `data/sites/serene_nafeeshan_site.geojson` (the two drawings give the same outline, 99.6 % overlap).
+
+**Unit warning:** the site is 2,876,890 sq ft = **639.3 kanal in Lahore marla (225 sq ft)**, or 528 kanal at 272.25 sq ft per marla. The drawings' "524 kanal" matches the 272.25 sq ft marla (BiaSain is a Rawalpindi studio), while the plots use Lahore sizes (25×45 = 5 marla). Percentages in the land use tables are unaffected. Our engine works in sq ft and Lahore marla, so this site is a **500 to 1000 kanal** scheme under the LDA rules (commercial up to 10 %, public buildings 4 to 10 %, major road 120 ft).
+
+**FPro baseline on this site** (`docs/benchmarks/serene_site_fpro_baseline.png`):
+
+| | FPro v0.3.1 | Serene | Nafeeshan |
+|---|---|---|---|
+| Residential plots | 877 | 571 | 501 |
+| Residential land | 48.2 % | 41.7 % | 36.5 % |
+| Roads | 30.7 % | 32.2 % | 36.9 % |
+| Open space | 7.2 % | 10.1 % | 12.2 % |
+| Public buildings | 4.4 % | 8.3 % | 5.0 % |
+| Commercial | 3.1 % | 4.9 % | 6.7 % |
+| 5 marla share of plots | 62 % | 61 % | 53 % |
+
+Not yet a fair comparison: FPro uses 30 ft streets (humans used 35 to 50 ft), gives open space and public uses only the legal minimum, ignores the water course along the north edge, and lays a plain grid. It shows the engine can find more sellable land; the FYP generator has to keep that advantage while matching the human plans' amenities and design quality. For the thesis, compare at equal open space, public building and street widths.
 
 **Demo site baseline (FPro v0.3.1, 272.3 kanal):** 375 plots (1.38 per kanal), residential 53.7 %, roads 28.0 %, all Rule 10 checks pass, but plain grid, commercial only 3 % and in an inner block, 66 % of plots 5 marla. The FYP generator must beat this on plots per kanal and profit and look like a designed scheme. Target from LDA schemes approved since 2015: 1.57 plots per kanal.
 
@@ -217,7 +234,7 @@ Full notes in `docs/reference_layouts.md`. The short version:
 | ~~2 or 3 approved layout plans~~ Done (`docs/references/`) | Fahad | Done |
 | Replace dev cost unit rates with MRS or quote | Fahad + CA partner | FYP 2 |
 | Repo structure, requirements.txt, site loader | Turab | Day 1 |
-| ~~Export Serene / Nafeeshan to DXF~~ Done. Next: draw one closed boundary polyline on layer `SITE` in one of them and re-export | Fahad | Day 3 |
+| ~~Export Serene / Nafeeshan to DXF, get the boundary~~ Done (rebuilt by Claude) | Fahad | Done |
 | Pick the default plot size set from `data/plot_catalog.json` | Fahad | Day 2 |
 | Recheck the FA Avenue neighbourhood plot schedule (sheet says 1,174 total but 891 at 7 marla) | Fahad | Before slides |
 
@@ -233,3 +250,4 @@ Full notes in `docs/reference_layouts.md`. The short version:
 - 2026-12-13 (later): Reviewed Biasain folders on Fahad's PC, FA Avenue studio sheets and 8 market / LDA layout maps. Added `docs/reference_layouts.md`, `docs/references/`, `data/plot_catalog.json`, survey site GeoJSON. Found that Serene Residencia and Nafeeshan Ph-1 are the same 524 kanal site (benchmark pair).
 - 2026-12-13 (02:15): Added demo site (Test Area, 272.3 kanal), LDA rules PDF and checked the rules JSON against it (added chamfers, solid waste, society office, commercial parking, low-income detail), Serene and Nafeeshan DXFs, measured plot-size stretching from them (`data/plot_size_flex.json`), reviewed FPro and ran it on the demo site as the baseline (375 plots, 8/8 rules).
 - 2026-12-13 (02:20): Decided hybrid (our plan + FPro engine parts). Plot sizes: no upper cap, price by actual sq ft. LDA 2014 rules confirmed for the demo site.
+- 2026-12-13 (02:30): Rebuilt the Serene / Nafeeshan boundary from the DXFs (`data/sites/serene_nafeeshan_site.geojson`); found the 524 kanal figure uses 272.25 sq ft marla (639.3 Lahore kanal); FPro baseline on it: 877 plots vs 571 (Serene) and 501 (Nafeeshan), with minimum amenities and 30 ft streets.
