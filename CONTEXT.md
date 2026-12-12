@@ -103,6 +103,10 @@ tests/                synthetic and irregular test sites
 | `data/premiums.json` | Corner, park-facing, main-road premiums | **Placeholder** until Fahad's reference files |
 | `tools/dev_cost.py` | Development cost per kanal, itemised | Test model, unit rates are assumptions |
 | `data/lda_approved_schemes_100_300_kanal.csv` | 105 LDA-approved schemes of 100 to 300 kanal: area, residential and commercial plot counts, year | Ready, from lda.gop.pk |
+| `data/plot_catalog.json` | Plot sizes (ft) seen in Serene, Nafeeshan, Central Park, Lake City, FA Avenue, Park View City | Ready. Fahad picks the default set |
+| `data/sites/biasain_survey_site.geojson` | Real surveyed boundary (1,646.6 kanal, feet) with nala and HT line, from Biasain `Boundary.dxf` | Stress test for FYP 2 only (hilly, too big) |
+| `docs/reference_layouts.md` | Design lessons from every reference plan, turned into generator rules | Ready |
+| `docs/references/` | Reference PDFs and images: `biasain/`, `studio/` (FA Avenue), `market_maps/` (LDA City, Lake City, Central Park, Khayaban-e-Amin, Park View City, LDA Avenue 1) | Ready |
 
 ### 6.1 LDA rules (summary of `lda_phs_2014.json`)
 Source: LDA Private Housing Schemes Rules 2014, amended by notification SO(H-II)3-2/2016 (Punjab Gazette 26 Oct 2017). 1 kanal = 20 marla, 1 marla = 225 sq ft. Private housing scheme minimum 100 kanal.
@@ -154,8 +158,31 @@ Rough sanity check (200 kanal, peri-urban prices, 45 % saleable): revenue about 
 - Use the 2015+ figures as the target the generator must beat or match.
 - The page's "View Details" shows an approved layout image for some schemes (not all). It renders with JavaScript, so it can only be read in a browser.
 
-**Nafeeshan Phase 1** (524 kanal): residential 36.5 %, commercial 6.7 %, open space 12.2 %, public 5.0 %, graveyard 2.0 %, roads 36.9 %. 501 residential plots + 81 commercial.
-**Biasain** (Serene Residencia): 571 residential plots; 120 ft dual carriageway with roundabout, commercial strips on main road, neighbourhood clusters of one plot size, curved perimeter road. Full detail in `earlier_context.md` §5.
+**Same site, two human designs (524 kanal, off Maulana Hasrat Mohani Road):** Serene Residencia and Nafeeshan Phase 1 share the same 524 kanal total and 3.56 kanal water course, so they are two layouts of one site. This is the best benchmark we have.
+
+| | Serene Residencia (Biasain) | Nafeeshan Ph-1 |
+|---|---|---|
+| Residential | 41.7 % | 36.5 % |
+| Commercial | 4.9 % | 6.7 % |
+| Public buildings | 8.3 % | 5.0 % |
+| Open space | 10.1 % | 12.2 % |
+| Graveyard | 2.0 % | 2.0 % |
+| Roads and parking | 32.2 % | 36.9 % |
+| Residential plots | 571 (1.09 per kanal) | 501 |
+| Commercial plots | 48 | 81 |
+
+Target for the generator on this site: at least 571 residential plots with road share at or under 32 %. Needs the real boundary: export `SERENE RESEDENCIA (BIASAIN).dwg` or `NAFSHAN HOUSING SCHEME PHASE 1.dwg` to DXF.
+
+### 6.5 Design references → generator rules
+Full notes in `docs/reference_layouts.md`. The short version:
+1. **Skeleton first:** entrance spine from the main road → central roundabout or park → civic uses on its edges (mosque, school, hospital, sports). Serene, Zeeshan's variant and Central Park HS all use this, so it is the template for the radial / roundabout generator.
+2. **Commercial** on the spine near the entrance and on every 100 ft+ road, with a parking strip in front.
+3. **Clusters of one plot size**, each with its own small park, rotated to follow the boundary or an arc.
+4. **Back-edge utilities:** graveyard, solid waste, sewerage treatment together, far from the entrance.
+5. **Cul-de-sacs and U-loops** off 40 ft streets (FA Avenue neighbourhood).
+6. **Radial sector:** round park at the centre, ring roads, radial streets, plots in concentric rings (Lake City M-3, FA Avenue).
+7. **Road types:** 150, 120, 100, 80, 60, 50, 40, 35, 30 ft. Cross-sections from the FA Avenue CBD sheet: 150 ft = 4.5 footpath + 12 service + 2 median + 55 + 3 median + 55 + 2 median + 12 service + 4.5 footpath; 100 ft = 5 + 12 + 2 + 30 + 2 + 30 + 2 + 12 + 5.
+8. **Output sheet** in LDA format (copy Khayaban-e-Amin): plan, land use table, block-wise plot schedule, location plan, north arrow, scale.
 
 ## 7. Lessons from FPro (apply from day 1)
 - Perimeter roads are the biggest land cost (a 60 ft ring took about 25 % of a 150 kanal site). Make them optional and narrow.
@@ -177,6 +204,9 @@ Rough sanity check (200 kanal, peri-urban prices, 45 % saleable): revenue about 
 | 2 or 3 approved layout plans (PDF / DXF) as visual references | Fahad | Day 4 |
 | Replace dev cost unit rates with MRS or quote | Fahad + CA partner | FYP 2 |
 | Repo structure, requirements.txt, site loader | Turab | Day 1 |
+| Export Serene / Nafeeshan DWG to DXF (AutoCAD `SAVEAS` → DXF) and add to `docs/references/biasain/` | Fahad | Day 2 |
+| Pick the default plot size set from `data/plot_catalog.json` | Fahad | Day 2 |
+| Recheck the FA Avenue neighbourhood plot schedule (sheet says 1,174 total but 891 at 7 marla) | Fahad | Before slides |
 
 ## 9. Workflow
 - **Morning:** Fahad's sheet or note for the day lands in `data/`. Turab codes from it.
@@ -187,3 +217,4 @@ Rough sanity check (200 kanal, peri-urban prices, 45 % saleable): revenue about 
 ## 10. Session log
 - 2026-12-09 to 12: Fahad's earlier sessions: research, LDA rules extraction, FPro prototype. See `earlier_context.md`.
 - 2026-12-13: Plan set with Turab. Python stack chosen, Rhino dropped for FYP 1. Seven-day plan and task sheet made. Added rules JSON, test pricing, placeholder premiums, dev cost model, LDA approved-scheme benchmarks.
+- 2026-12-13 (later): Reviewed Biasain folders on Fahad's PC, FA Avenue studio sheets and 8 market / LDA layout maps. Added `docs/reference_layouts.md`, `docs/references/`, `data/plot_catalog.json`, survey site GeoJSON. Found that Serene Residencia and Nafeeshan Ph-1 are the same 524 kanal site (benchmark pair).

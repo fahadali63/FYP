@@ -1,0 +1,38 @@
+{
+  "_README": "Plot sizes (width x depth, feet) seen in real Lahore layouts. Use this to fill design_inputs.plot_dims_ft in lda_phs_2014.json. Fahad to confirm which set the generator uses by default. Lahore marla = 225 sq ft, so nominal sizes are often a little over or under the exact area.",
+  "residential": {
+    "3": [],
+    "3.5": [{"dims": [21, 37.5], "source": "Park View City map (approx., label partly legible)"}],
+    "5": [
+      {"dims": [25, 45], "source": "Serene Residencia, Nafeeshan Ph-1, Central Park HS"},
+      {"dims": [22.5, 50], "source": "Lake City"}
+    ],
+    "7": [
+      {"dims": [30, 65], "source": "FA Avenue neighbourhood (studio)"},
+      {"dims": [25, 63], "source": "Lake City"}
+    ],
+    "8": [{"dims": [30, 60], "source": "Serene Residencia, Nafeeshan Ph-1, Lake City"}],
+    "10": [
+      {"dims": [35, 65], "source": "Serene Residencia, Nafeeshan Ph-1, Central Park HS, Lake City"},
+      {"dims": [45, 50], "source": "Lake City (alternative)"},
+      {"dims": [30, 75], "source": "Lake City (alternative)"}
+    ],
+    "12": [{"dims": [35, 82], "source": "Lake City (one of several)"}],
+    "14": [{"dims": [35, 90], "source": "Lake City"}],
+    "15": [{"dims": [37.5, 90], "source": "Lake City"}],
+    "20": [{"dims": [50, 90], "source": "Serene Residencia, Nafeeshan Ph-1, Central Park HS, Lake City"}],
+    "40": [
+      {"dims": [75, 120], "source": "Central Park HS, Lake City"},
+      {"dims": [100, 90], "source": "Lake City (alternative)"}
+    ]
+  },
+  "commercial": {
+    "2": [{"dims": [18, 25], "source": "Serene Residencia shops"}],
+    "4": [{"dims": [30, 30], "source": "Central Park HS"}],
+    "8": [{"dims": [30, 60], "source": "Central Park HS"}],
+    "9.3": [{"dims": [35, 60], "source": "FA Avenue CBD (studio)"}],
+    "10.7": [{"dims": [40, 60], "source": "Serene Residencia"}],
+    "10.9": [{"dims": [35, 70], "source": "FA Avenue CBD shops (studio)"}],
+    "21.3": [{"dims": [80, 60], "source": "Serene Residencia"}]
+  }
+}
