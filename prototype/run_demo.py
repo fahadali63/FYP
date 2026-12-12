@@ -15,8 +15,8 @@ from fpro import rules as R
 
 SITES = {
     # name: (site file, entrance point in the file's feet coordinates, note)
-    "test_area": ("data/sites/test_area.geojson", None,
-                  "Entrance assumed at the south end so the boulevard runs along the long axis; change it when the access road is known."),
+    "test_area": ("data/sites/test_area.geojson", "west",
+                  "Entrance on the west (left) side, as confirmed by Fahad."),
     "serene_site": ("data/sites/serene_nafeeshan_site.geojson", (2110.0, 1360.0),
                     "Entrance from Maulana Hasrat Mohani Road on the east edge, as in Serene Residencia."),
 }
@@ -31,6 +31,11 @@ def main(only=None):
         site, props = PLN.load_site(os.path.join(REPO, f))
         if ent is None:
             ent = PLN.long_axis_entrance(site)
+        elif ent == "west":
+            import math
+            pts = list(site.exterior.coords)
+            i = max(range(len(pts) - 1), key=lambda k: math.dist(pts[k], pts[k + 1]))   # west edge is the longest
+            ent = ((pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2)
         D, P = PLN.run(site, ent, rules)
         rows, cat_area, pub = PLN.statement(D, P, rules)
         chk = PLN.checks(D, P, rules, cat_area)

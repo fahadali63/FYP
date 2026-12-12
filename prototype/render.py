@@ -9,12 +9,12 @@ from shapely.ops import unary_union
 PLOT_COL = {3: "#fff3a0", 5: "#f6e96b", 7: "#f2d58a", 8: "#e8c08a", 10: "#f4a261", 12: "#ee8f6a",
             20: "#f2b6c6", 40: "#d6a2e8"}
 CAT_COL = {"commercial": "#2f80ed", "park": "#6abf69", "institutional": "#f2c94c",
-           "health": "#b23a48", "religious": "#e63946", "utility": "#9b9b9b",
+           "health": "#b23a48", "religious": "#e63946", "utility": "#9b9b9b", "utility_power": "#6c5b7b",
            "graveyard": "#8d8a55"}
 CAT_NAME = {"commercial": "Commercial", "park": "Parks & open space", "institutional": "Institutional",
-            "health": "Health", "religious": "Mosque / community", "utility": "Utilities & admin",
+            "health": "Health", "religious": "Mosque / community", "utility": "Utilities & admin", "utility_power": "Grid station",
             "graveyard": "Graveyard"}
-SHORT = {"Jamia Mosque & Community Centre": "Jamia Mosque &\nCommunity Centre", "Solid Waste & Disposal": "Solid Waste\n& Disposal", "Society Office & Grid Station": "Society Office\n& Grid Station", "School & College": "School &\nCollege"}
+SHORT = {"Tubewell & Overhead Reservoir": "Tubewell &\nO.H. Reservoir", "Eidgah & Community Centre": "Eidgah &\nCommunity Centre", "Higher Secondary School": "Higher Sec.\nSchool", "Roundabout & Monument": "", "Jamia Mosque & Community Centre": "Jamia Mosque &\nCommunity Centre", "Solid Waste & Disposal": "Solid Waste\n& Disposal", "Society Office & Grid Station": "Society Office\n& Grid Station", "School & College": "School &\nCollege"}
 ROAD_FILL = {"major": "#cfd3d6", "collector": "#dfe2e4", "local": "#eceeef"}
 
 
@@ -56,10 +56,24 @@ def draw(D, P, rows, checks, rules, title, path, subtitle=""):
         hatch = "xx" if cat == "graveyard" else None
         _patch(ax, g, facecolor=CAT_COL.get(cat, "#cccccc"), edgecolor="#4a4a4a", linewidth=0.5,
                hatch=hatch, zorder=2, alpha=0.95 if cat != "commercial" else 0.25)
-        if lab not in ("Green", "Commercial") and g.area > 3500:
+        if lab not in ("Green", "Commercial") and g.area > 1500 and SHORT.get(lab, lab):
             pt = g.representative_point()
             k = g.area / 4500.0
-            labels.append((pt.x, pt.y, "%s\n%.1f K" % (SHORT.get(lab, lab), k)))
+            labels.append((pt.x, pt.y, "%s\n%.1f K" % (SHORT.get(lab, lab), k), 7 if g.area > 9000 else 5.2))
+    # details: park walkways, pond, monument
+    for kind, g in getattr(D, "features", []):
+        if kind == "path":
+            for ln in ([g] if g.geom_type in ("LineString", "LinearRing") else getattr(g, "geoms", [])):
+                if ln.geom_type in ("LineString", "LinearRing"):
+                    xs, ys = ln.xy
+                    ax.plot(xs, ys, color="#f4f1de", lw=2.2, zorder=2.5)
+        elif kind == "pond":
+            _patch(ax, g, facecolor="#8ecae6", edgecolor="#219ebc", linewidth=0.6, zorder=2.6)
+        elif kind == "monument":
+            _patch(ax, g, facecolor="#e9c46a", edgecolor="#6d597a", linewidth=0.8, zorder=2.6)
+    # trees along the main boulevard median
+    if "major" in D.roads:
+        import numpy as np
     # plots
     for b in P.blocks:
         for p in b["plots"]:
@@ -70,8 +84,8 @@ def draw(D, P, rows, checks, rules, title, path, subtitle=""):
     # boundary
     x, y = site.exterior.xy
     ax.plot(x, y, color="black", linewidth=2.2, dashes=(6, 2), zorder=6)
-    for (tx, ty, t) in labels:
-        ax.text(tx, ty, t, ha="center", va="center", fontsize=7, fontweight="bold", color="#1d1d1d", zorder=7)
+    for (tx, ty, t, fs) in labels:
+        ax.text(tx, ty, t, ha="center", va="center", fontsize=fs, fontweight="bold", color="#1d1d1d", zorder=7)
     # road labels (one per labelled part, along its long axis)
     done = set()
     for kind, lab, g in D.road_parts:
@@ -138,7 +152,7 @@ def draw(D, P, rows, checks, rules, title, path, subtitle=""):
     side.text(0.66, yy, "%d" % len(P.commercial_plots), fontsize=8, va="top", ha="right"); yy -= 0.035
     # legend
     side.text(0, yy, "LEGEND", fontsize=11, fontweight="bold", va="top"); yy -= 0.03
-    for cat in ("commercial", "park", "institutional", "health", "religious", "utility", "graveyard"):
+    for cat in ("commercial", "park", "institutional", "health", "religious", "utility", "utility_power", "graveyard"):
         side.add_patch(plt.Rectangle((0, yy - 0.014), 0.04, 0.014, facecolor=CAT_COL[cat], edgecolor="#555",
                                      hatch="xx" if cat == "graveyard" else None, transform=side.transAxes))
         side.text(0.06, yy, CAT_NAME[cat], fontsize=8, va="top"); yy -= 0.021

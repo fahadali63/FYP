@@ -20,7 +20,7 @@ import designer as DS
 CATS = [("plots", "Residential plots"), ("commercial", "Commercial (shops)"),
         ("park", "Parks & open space"), ("institutional", "Institutional (school, college)"),
         ("health", "Health (hospital)"), ("religious", "Religious & community (mosques)"),
-        ("utility", "Utilities & admin (office, grid, waste)"), ("graveyard", "Graveyard"),
+        ("utility", "Utilities & admin (grid, disposal, waste, water, office)"), ("graveyard", "Graveyard"),
         ("roads", "Roads, roundabouts & parking"), ("other", "Unallocated edges")]
 
 
@@ -101,6 +101,7 @@ def statement(D, P, rules):
         if g.is_empty:
             continue
         labelled.append(g)
+        cat = "utility" if cat.startswith("utility") else cat
         cat_area[cat if cat in cat_area else ft] += g.area
     cat_area["plots"] = sum(p["poly"].area for p in P.plots)
     cat_area["roads"] = P.all_roads.area
@@ -136,7 +137,9 @@ def checks(D, P, rules, cat_area):
     sw = sum(z[3].area for z in D.zones if "Waste" in z[2])
     res.append((sw >= 2250, "Solid waste site %.1f marla (min 10 marla)" % (sw / 225)))
     so = sum(z[3].area for z in D.zones if "Office" in z[2])
-    res.append((so >= 2250, "Society office site provided (min 10 marla)"))
+    res.append((so >= 2250, "Society office site %.0f marla (min 10 marla)" % (so / 225)))
+    gs = sum(z[3].area for z in D.zones if "Grid" in z[2])
+    res.append((gs > 0, "Grid station site %.1f kanal (as the agency requires)" % (gs / 4500)))
     res.append((D.meta["commercial_length"] == 0 or D.meta["parking"] >= 30, "Parking %d ft in front of commercial (min 30 ft)" % D.meta["parking"]))
     nf = sum(1 for p in P.plots if not p.get("frontage"))
     res.append((nf == 0, "Plots without road frontage: %d" % nf))

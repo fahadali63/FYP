@@ -84,24 +84,26 @@ https://claude.ai/artifact/RmfWsKkVAJuUipECbr2izg
 ### Optimizer
 Generate 100+ options across generators and parameters (angle, spine position, block length, plot mix), drop non-compliant ones, rank by profit and design score, show the best trade-offs. Fallback if radial slips: present three generators plus the optimizer.
 
-### 5.1 Prototype v1 (13 Dec): hierarchy designer
-Fahad's review of the FPro baseline: the plan looked bad (no road hierarchy, minimum green and public land). Prototype v1 (`prototype/`) adds:
-- **Road hierarchy by the law:** main boulevard at the Rule 10 major-road width (80 ft under 300 kanal, 120 ft for 500 to 1000 kanal) from the entrance to a central roundabout (60 ft), a ring boulevard (50 ft) round the civic core, an 80 ft avenue beyond, a 60 ft cross avenue, then streets of 30 ft (5 marla), 35 ft (8 marla) and 40 ft (10 marla, 1 kanal), and 30 ft parking in front of shops.
-- **More green and public land than the minimum, plus institutional land:** central park and roundabout green, a park in every sector, schools and college, hospital, jamia mosque and community centre, a mosque in every sector, society office and grid station, solid waste and disposal, graveyard at the far end.
-- **Sectors of one plot size**, larger plots near the entrance.
-- An LDA-style A3 sheet with land use statement, plot schedule and 13 rule checks.
+### 5.1 Prototype v2 (13 Dec): hierarchy designer (`prototype/`)
+Fahad's reviews of v0 (FPro grid) and v1 led to these **design decisions**, now coded in `prototype/designer.py`:
+1. **Road hierarchy by Rule 10:** main boulevard at the major-road minimum (80 ft under 300 kanal, 120 ft for 500 to 1000 kanal) → compact roundabout (60 ft carriageway, island with monument) → 80 ft avenue on the arm with the most land, 60 ft on the others → 50 ft civic loop → streets 30 ft (5 marla), 35 ft (8 marla), 40 ft (10 marla, 1 kanal) → 30 ft parking in front of shops.
+2. **Civic centre is not "too simple":** four rectangular blocks round the roundabout, each with specific parcels: Jamia Mosque + Eidgah & Community Centre; Hospital + Hospital Garden; Central Park with walkways and a pond; Higher Secondary School + College + Playground. No pie-shaped ring (Fahad: "the roundabout things are very bad").
+3. **Graveyard is one compact parcel**, reserved before streets are drawn, so no road crosses it.
+4. **Society office and grid station are separate.** Society office at the entrance (admin). Grid station in a **utilities cluster at the far end** of the longest trunk road, on the road edge for power lines and service access, with the disposal station, solid waste site and tubewell & overhead reservoir behind it.
+5. **More than the minimum green and public land**, plus institutional land: a park and a mosque in every sector, primary schools, playground, hospital garden.
+6. **Test Area entrance is on the west (left) side** (confirmed by Fahad).
 
-| | Test Area (272 K) v1 | FPro baseline | Serene site (639 K) v1 | Serene (human) | Nafeeshan (human) |
+| | Serene site v2 | Serene (human) | Nafeeshan (human) | Test Area v2 | Test Area FPro grid |
 |---|---|---|---|---|---|
-| Residential plots | 247 | 375 | 559 | 571 | 501 |
-| Residential land | 34.9 % | 53.7 % | 34.5 % | 41.7 % | 36.5 % |
-| Parks | 10.7 % | 7.2 % | 13.6 % | 10.1 % | 12.2 % |
-| Public + institutional | 5.3 % | 2.3 % | 7.8 % | 8.3 % | 5.0 % |
-| Commercial | 3.5 % | 3.0 % | 4.0 % | 4.9 % | 6.7 % |
-| Roads and parking | 37.6 % | 28.0 % | 35.4 % | 32.2 % | 36.9 % |
-| LDA checks | 13 / 13 | 8 / 8 | 13 / 13 | | |
+| Residential plots | **588** | 571 | 501 | 141 | 375 |
+| Residential land | 36.2 % | 41.7 % | 36.5 % | 20.6 % | 53.7 % |
+| Parks | 16.2 % | 10.1 % | 12.2 % | 24.3 % | 7.2 % |
+| Public + institutional | 9.2 % | 8.3 % | 5.0 % | 9.5 % | 2.3 % |
+| Commercial | 2.5 % | 4.9 % | 6.7 % | 3.2 % | 3.0 % |
+| Roads and parking | 31.7 % | 32.2 % | 36.9 % | 35.5 % | 28.0 % |
+| LDA checks | 15 / 15 | | | 15 / 15 | 8 / 8 |
 
-Known gaps (next work): roads are still 35 to 38 % (target 30 to 32 %); the Test Area is narrow, so the hierarchy costs more plots there; no curves, cul-de-sacs or radial plot rings yet; mosques in sectors come out as thin strips; plot stretching (`plot_size_flex.json`) not applied yet; the Test Area entrance is an assumption (south end) until Fahad confirms the access road.
+On the Serene land the generator now beats both human plans on plot count with more parks and as much public land. **The Test Area is still weak:** it is only about 700 ft wide and the entrance is on the long west side, so the civic centre takes most of the width and the angled north and east edges are left as green. Next step for narrow sites: a smaller civic centre at the T-junction near the entrance, plot rows along the long axis, and stretched plots on angled edges (`plot_size_flex.json`). Other gaps: commercial share low on the Serene site (2.5 %), labels of small utility parcels crowd, no curves or cul-de-sacs yet, no DXF / PDF export.
 
 ### Suggested repo layout
 ```
@@ -256,7 +258,7 @@ Full notes in `docs/reference_layouts.md`. The short version:
 | Repo structure, requirements.txt, site loader | Turab | Day 1 |
 | ~~Export Serene / Nafeeshan to DXF, get the boundary~~ Done (rebuilt by Claude) | Fahad | Done |
 | Pick the default plot size set from `data/plot_catalog.json` | Fahad | Day 2 |
-| Confirm the Test Area access road (where the main entrance is) | Fahad | Day 2 |
+| ~~Confirm the Test Area access road~~ West side | Fahad | Done |
 | Review prototype v1 sheets (`prototype/output/`) and mark what to change | Fahad | Day 2 |
 | Recheck the FA Avenue neighbourhood plot schedule (sheet says 1,174 total but 891 at 7 marla) | Fahad | Before slides |
 
@@ -274,3 +276,4 @@ Full notes in `docs/reference_layouts.md`. The short version:
 - 2026-12-13 (02:20): Decided hybrid (our plan + FPro engine parts). Plot sizes: no upper cap, price by actual sq ft. LDA 2014 rules confirmed for the demo site.
 - 2026-12-13 (02:30): Rebuilt the Serene / Nafeeshan boundary from the DXFs (`data/sites/serene_nafeeshan_site.geojson`); found the 524 kanal figure uses 272.25 sq ft marla (639.3 Lahore kanal); FPro baseline on it: 877 plots vs 571 (Serene) and 501 (Nafeeshan), with minimum amenities and 30 ft streets.
 - 2026-12-13 (03:00): Fahad rejected the FPro-style grid look. Built prototype v1 (`prototype/`): road hierarchy by Rule 10, civic core with roundabout, more parks and public / institutional land, LDA-style sheets for the Test Area (247 plots, 13/13 checks) and the Serene site (559 plots vs 571 human, 13/13 checks).
+- 2026-12-13 (03:40): Prototype v2 after Fahad's review: rectangular civic centre with specific parcels, compact roundabout, graveyard as one parcel, grid station separate in a far-end utilities cluster, society office at entrance, Test Area entrance west. Serene site 588 plots (beats 571 / 501), Test Area 141 plots (narrow-site problem logged).

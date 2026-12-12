@@ -1,4 +1,6 @@
-# Prototype v1: hierarchy designer + FPro plot engine (13 Dec 2026)
+# Prototype v2: hierarchy designer + FPro plot engine (13 Dec 2026)
+
+Design decisions are listed at the top of `designer.py` and in CONTEXT.md §5.1.
 
 Run: `python prototype/run_demo.py` (needs `shapely`, `matplotlib`). Output: `prototype/output/*.png` (A3 layout sheet) and `*.txt` (land use statement + checks).
 
