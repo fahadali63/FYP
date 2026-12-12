@@ -1,0 +1,42 @@
+{
+  "_README": "TEST pricing for the profit engine, built 13 Dec 2026 from Zameen.com price index pages (Johar Town, Gulberg) and one dealer listing for LDA City. Figures are PKR per marla (1 marla = 225 sq ft). Zameen index values are averages of listings, not transaction prices. Replace with real figures for the chosen site before using results in the thesis.",
+
+  "observed": [
+    {"area": "Johar Town", "type": "residential plot", "size": "5 marla", "price_pkr": 18200000, "per_marla": 3640000, "month": "2026-08", "source": "https://www.zameen.com/index/buy/residential_plots/lahore/johar_town-93/5-marla/"},
+    {"area": "Johar Town Ph-1 Block F2", "type": "residential plot", "size": "10 marla", "price_pkr": 29300000, "per_marla": 2930000, "month": "2026-08", "source": "https://www.zameen.com/index/buy/residential_plots/lahore/johar-town-phase-1---block-f2-3957/10-marla/"},
+    {"area": "Johar Town", "type": "residential plot", "size": "1 kanal", "price_pkr": 62800000, "per_marla": 3140000, "month": "2026-01", "source": "https://www.zameen.com/index/buy/residential_plots/lahore/johar-town-93/1-kanal"},
+    {"area": "Johar Town", "type": "commercial plot", "size": "1 kanal", "price_pkr": 116800000, "per_marla": 5840000, "month": "2025-10", "source": "https://www.zameen.com/index/buy/commercial_plots/lahore/johar-town-93/1-kanal"},
+    {"area": "Gulberg", "type": "residential plot", "size": "2 kanal", "price_pkr": 654100000, "per_marla": 16352500, "month": "2026-01", "source": "https://www.zameen.com/index/buy/residential_plots/lahore/gulberg-7/2-kanal"},
+    {"area": "Gulberg", "type": "commercial plot", "size": "2 kanal", "price_pkr": 1230000000, "per_marla": 30750000, "month": "2026-02", "source": "https://www.zameen.com/index/buy/commercial_plots/lahore/gulberg-7/2-kanal"},
+    {"area": "LDA City (peri-urban)", "type": "residential plot file", "size": "5 marla", "price_pkr_range": [2200000, 3500000], "per_marla_range": [440000, 700000], "month": "2025-12", "note": "dealer file rates, development charges extra", "source": "https://lahorerealestate.com/?p=20794"}
+  ],
+
+  "findings": [
+    "Smaller plots sell for more per marla: in Johar Town 5 marla is about 16 % above 10 marla and 1 kanal per marla.",
+    "Commercial land sells for about 1.6x residential per marla in Johar Town and about 1.9x in Gulberg.",
+    "Gulberg is 4.5x Johar Town per marla, so it is an upper bound, not a realistic test case for a new scheme.",
+    "A new peri-urban scheme (the FYP study area) sells far lower than inner Lahore: LDA City files trade at roughly 4 to 7 lakh per marla."
+  ],
+
+  "scenarios": {
+    "_note": "per_marla in PKR. 'inner_city_test' is rounded Johar Town. 'peri_urban_test' anchors 5 marla at 6 lakh (inside the LDA City range) and keeps Johar Town's ratios between sizes. Default for the FYP demo: peri_urban_test.",
+    "default": "peri_urban_test",
+    "inner_city_test": {
+      "residential": {"3": 3700000, "5": 3600000, "8": 3300000, "10": 3000000, "20": 3100000, "40": 3100000},
+      "commercial": 5800000
+    },
+    "peri_urban_test": {
+      "residential": {"3": 620000, "5": 600000, "8": 550000, "10": 500000, "20": 520000, "40": 520000},
+      "commercial": 960000
+    },
+    "gulberg_upper_bound": {
+      "residential": {"20": 16350000, "40": 16350000},
+      "commercial": 30750000
+    }
+  },
+
+  "land_cost_per_kanal": {
+    "value": null,
+    "status": "OPEN: Fahad to supply raw land price per kanal for the chosen site (Raiwind Road / Multan Road / Ring Road corridor)."
+  }
+}

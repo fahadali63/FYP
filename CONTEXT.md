@@ -1,0 +1,189 @@
+# CONTEXT: Automated Master Plan Generator (FYP)
+
+Single source of truth for Fahad, Turab and any Claude session working on this repo.
+Read this first. At the end of every work session, add a line to the **Session log** and commit.
+
+Last updated: 13 Dec 2026
+
+---
+
+## 1. Project
+
+| | |
+|---|---|
+| Thesis | *Parametric Smart Zoning and Automated Master Plan Generation for Private Housing Schemes in Lahore* |
+| Student | Fahad Ali, B.Sc. City & Regional Planning, UET Lahore (2023 to 2027) |
+| Supervisor | Miss Saima Rafiq (housing) |
+| Developer | Turab (CS background: C++, OOP, DSA, web) |
+| FYP 1 | Working prototype due about one week from 13 Dec 2026 |
+| FYP 2 | Same project continues next semester |
+| Product idea | A Pakistani TestFit / Giraffe: bylaw-driven layout generation for developers and planning consultants |
+
+**Goal of the generator:** take a site boundary in Lahore and produce several complete master plans that
+1. follow LDA Private Housing Scheme Rules,
+2. look like a real designed scheme (cul-de-sacs, loops, radial layouts, roundabouts, road hierarchy), not a plain grid,
+3. maximise developer profit: most sellable plots, well-placed commercial, premium plots (corner, park-facing, main road).
+
+## 2. Team split
+
+| Turab (development) | Fahad (planning / CRP) |
+|---|---|
+| All code, setup, repo, web app | LDA rules, plot sizes, road hierarchy |
+| Geometry engine and layout generators | Placement rules (where commercial, parks, mosque, school, graveyard go) |
+| Scoring, optimizer, exports | Market inputs: land price, premiums, sale rate checks |
+| Bug fixes from Fahad's reviews | Reviews every output from a planning view, logs issues |
+| Demo video | Slides, viva answers, KIIs, thesis writing |
+
+Task tracker (shared Claude Sheet, 37 tasks, owner and status per task):
+https://claude.ai/artifact/RmfWsKkVAJuUipECbr2izg
+
+## 3. Decisions
+
+1. **Start from scratch.** FPro (Fahad's earlier Rhino/Grasshopper prototype) is reference code and lessons only. See `earlier_context.md`.
+2. **Stack for FYP 1: Python, no Rhino.** This replaces decision 1 in `earlier_context.md` (Rhino + Grasshopper). Reasons: no licence, examiners can open a web link, everything is free.
+3. **No AI model training.** No dataset of digitised Lahore layouts exists, and it is not needed. The method is rule-based layout generators plus an optimizer, which is also easier to defend in the viva.
+4. **Collaboration:** two separate Claude Pro accounts (Pro cannot share Claude Projects). This repo is the shared brain. Turab uses Claude Code on the repo; Fahad uses a Claude Project with this file and the rules PDF uploaded.
+
+## 4. Stack
+
+| Part | Tool |
+|---|---|
+| Language | Python 3.12 |
+| Geometry | Shapely 2 |
+| Site input | KML traced in Google Earth, read with GeoPandas (or fastkml) |
+| Web app | Streamlit + streamlit-folium (satellite map, upload, options browser) |
+| Drawing export | ezdxf (AutoCAD DXF, one layer per land use) |
+| Report | Area statement (Rule 9(l)) + compliance + profit, as table and PDF |
+| Hosting (demo) | Streamlit Community Cloud (free) or run locally |
+
+## 5. Method
+
+### Pipeline (shared by every layout type)
+1. Load site, project to metres or feet, compute area in kanal.
+2. Pick the LDA category from area (`data/lda_phs_2014.json` → `tiers`). This sets open space %, graveyard %, public building %, commercial cap, major road width.
+3. A **layout generator** produces road centrelines by hierarchy (major / collector / local).
+4. Buffer centrelines to widths → road polygons. Blocks = site minus roads.
+5. **Land-use placement:** commercial on major-road frontage and entrance, park central or at the roundabout (more park-facing plots), graveyard at a back edge, public buildings near the entrance. Sized to Rule 10 minimums.
+6. **Plot cutting:** best-fitting plot size per block from `design_inputs.plot_dims_ft`; leftover slivers become green space (counts toward open space).
+7. **Compliance:** PASS / FAIL per Rule 10 item. A FAIL rejects the option.
+8. **Profit:** revenue (plot price per marla × marla, plus premiums, plus commercial) minus land cost minus development cost.
+9. **Design score:** road hierarchy, cul-de-sac length, walking distance to a park, plot regularity, land wasted. Weights come from Fahad's checklist.
+
+### Layout generators (one module each)
+| Generator | Purpose | Target day |
+|---|---|---|
+| Gridiron | Baseline, most plots | Day 2 |
+| Cul-de-sac clusters | Quiet pockets off a loop, higher-value plots | Day 4 |
+| Curvilinear loop | Main loop with branches | Day 4 |
+| Radial + roundabout | Central park / roundabout, radiating roads | Day 5 |
+| Hybrid | Grid at the back, radial or cul-de-sac near entrance and park | FYP 2 |
+
+### Optimizer
+Generate 100+ options across generators and parameters (angle, spine position, block length, plot mix), drop non-compliant ones, rank by profit and design score, show the best trade-offs. Fallback if radial slips: present three generators plus the optimizer.
+
+### Suggested repo layout
+```
+CONTEXT.md            this file
+earlier_context.md    handoff from Fahad's earlier sessions (FPro, references)
+data/                 rules, prices, premiums, benchmarks (Fahad owns the content)
+docs/                 LDA rules PDF, reference scheme plans (PDF / DXF)
+tools/dev_cost.py     development cost model
+src/                  engine: site.py, rules.py, roads.py, blocks.py, landuse.py,
+                      plots.py, generators/, score.py, profit.py, export.py
+app.py                Streamlit app
+tests/                synthetic and irregular test sites
+```
+
+## 6. Data files
+
+| File | What | Status |
+|---|---|---|
+| `data/lda_phs_2014.json` | LDA PHS Rules 2014 (amended 2017): Rule 10 tiers, low-income quota, units, plot and commercial dimensions, road widths | Ready. Check for amendments after 2017 |
+| `data/pricing_reference.json` | Sale rates per marla: observed Zameen figures + 3 test scenarios | Test values. Default scenario `peri_urban_test` |
+| `data/premiums.json` | Corner, park-facing, main-road premiums | **Placeholder** until Fahad's reference files |
+| `tools/dev_cost.py` | Development cost per kanal, itemised | Test model, unit rates are assumptions |
+| `data/lda_approved_schemes_100_300_kanal.csv` | 105 LDA-approved schemes of 100 to 300 kanal: area, residential and commercial plot counts, year | Ready, from lda.gop.pk |
+
+### 6.1 LDA rules (summary of `lda_phs_2014.json`)
+Source: LDA Private Housing Schemes Rules 2014, amended by notification SO(H-II)3-2/2016 (Punjab Gazette 26 Oct 2017). 1 kanal = 20 marla, 1 marla = 225 sq ft. Private housing scheme minimum 100 kanal.
+
+| Category | Open space min | Graveyard min | Commercial max | Public bldg | Major road min |
+|---|---|---|---|---|---|
+| < 40 kanal | 0 | 0 | 2 % | 0 to 10 % | 30 ft |
+| 40 to < 100 | 5 % | 0 | 3 % | 2 to 10 % | 40 ft |
+| 100 to < 300 | 7 % | 2 % | 5 % | 2 to 10 % | 80 ft |
+| 300 to 500 | 7 % | 2 % | 5 % | 3 to 10 % | 100 ft |
+| 500 to 1000 | 7 % | 2 % | 10 % | 4 to 10 % | 120 ft |
+| > 1000 | 7 % | 2 % | 10 % | 4 to 10 % | 150 ft |
+
+All: internal roads min 30 ft, largest plot 2 kanal, at least 10 % of plots 3 to 5 marla (Rule 10(1)(b)(viii)(a)).
+Design defaults (not rules): local road 40 ft, collector 50 ft. Plots 5 M 25×45, 8 M 30×60, 10 M 35×65, 20 M 50×90 ft. Commercial 2 M 18×25, 5 M 30×40, 10 M 40×60 ft (from Biasain / Nafeeshan).
+Not modelled yet: low-cost flats (Rule 10(1)(b)(viii)(b)), corner chamfers (Rule 9(e)), HT-line green strips, solid waste site.
+
+### 6.2 Sale rates (test pricing)
+Observed (Zameen.com price index, PKR per marla):
+
+| Area | Type | Per marla | Month |
+|---|---|---|---|
+| Johar Town | 5 M residential plot | 36.4 lakh | Aug 2026 |
+| Johar Town Ph-1 F2 | 10 M residential plot | 29.3 lakh | Aug 2026 |
+| Johar Town | 1 K residential plot | 31.4 lakh | Jan 2026 |
+| Johar Town | 1 K commercial plot | 58.4 lakh | Oct 2025 |
+| Gulberg | 2 K residential plot | 1.64 crore | Jan 2026 |
+| Gulberg | 2 K commercial plot | 3.08 crore | Feb 2026 |
+| LDA City (peri-urban) | 5 M plot file | 4.4 to 7 lakh | Dec 2025 (dealer) |
+
+What this tells the model: small plots sell for more per marla; commercial is about 1.6× residential (Johar Town); a new peri-urban scheme sells at roughly a fifth to a sixth of Johar Town.
+Test scenarios in `pricing_reference.json`: `peri_urban_test` (default, 5 M = 6 lakh / marla, commercial 9.6 lakh), `inner_city_test` (Johar Town rounded), `gulberg_upper_bound`.
+
+### 6.3 Development cost (test model)
+`python tools/dev_cost.py 200` → **about Rs 21.5 lakh per gross kanal** (range 16 to 28 lakh), or **Rs 47.7 lakh per saleable kanal**, for a 200 kanal scheme. Total about Rs 43 crore.
+
+Per gross kanal: roads 5.5 lakh, sewerage 3.7, contingency 1.7, fees 1.6, boundary wall 1.5, electrification 1.5, water 1.5, earthwork 1.35, overheads 1.35, drainage 1.0, parks 0.5, street lights 0.25.
+
+Sourced items: PHA NOC Rs 100,000 per kanal (Aug 2025), WASA sewerage trunk charge Rs 100,000 per saleable kanal (approved Dec 2023), LDA application and sanction fees (2021 regulations). **All construction unit rates are assumptions**: replace them with Punjab MRS rates or a contractor quote before the thesis.
+Cross-check: LDA City charged Rs 23 lakh per 1 kanal plot for development in 2020 (halved to 11.5 lakh). Our Rs 47.7 lakh per saleable kanal in 2026 prices is about 2× that, which is in the right range given six years of inflation, but treat it as an order-of-magnitude figure.
+The engine should call `estimate(site_kanal, layout={...})` with each option's real road area, road length, open space and perimeter.
+
+Rough sanity check (200 kanal, peri-urban prices, 45 % saleable): revenue about Rs 99 crore, development about Rs 43 crore, so about Rs 56 crore before land cost.
+
+### 6.4 Benchmarks
+**LDA approved schemes, 100 to 300 kanal (105 schemes, lda.gop.pk/approved-schemes):**
+- Residential plots per kanal: median 1.23 (quartiles 0.76 to 1.63).
+- Approved since 2015 (28 schemes): median 1.57, quartiles 1.35 to 2.01. Commercial plots per kanal median 0.20.
+- Use the 2015+ figures as the target the generator must beat or match.
+- The page's "View Details" shows an approved layout image for some schemes (not all). It renders with JavaScript, so it can only be read in a browser.
+
+**Nafeeshan Phase 1** (524 kanal): residential 36.5 %, commercial 6.7 %, open space 12.2 %, public 5.0 %, graveyard 2.0 %, roads 36.9 %. 501 residential plots + 81 commercial.
+**Biasain** (Serene Residencia): 571 residential plots; 120 ft dual carriageway with roundabout, commercial strips on main road, neighbourhood clusters of one plot size, curved perimeter road. Full detail in `earlier_context.md` §5.
+
+## 7. Lessons from FPro (apply from day 1)
+- Perimeter roads are the biggest land cost (a 60 ft ring took about 25 % of a 150 kanal site). Make them optional and narrow.
+- Never drop a whole block clipped by the boundary; keep every plot that fits.
+- Test every step on irregular, tilted and L-shaped sites, not only rectangles.
+- Keep the engine independent of the UI so it can be unit-tested.
+- Use raw strings for Windows paths in docstrings.
+
+## 8. Open items
+
+| Item | Owner | Needed by |
+|---|---|---|
+| Demo site KML (100 to 300 kanal, fairly regular) | Fahad | Day 1 |
+| Raw land price per kanal for that site | Fahad | Day 3 |
+| Premium reference files → replace `premiums.json` | Fahad | Day 3 |
+| LDA rules PDF into `docs/`, check amendments after 2017 | Fahad | Day 1 |
+| Cul-de-sac specs: max length, turning circle, plots per cul-de-sac | Fahad | Day 4 |
+| Design score checklist with weights | Fahad | Day 5 |
+| 2 or 3 approved layout plans (PDF / DXF) as visual references | Fahad | Day 4 |
+| Replace dev cost unit rates with MRS or quote | Fahad + CA partner | FYP 2 |
+| Repo structure, requirements.txt, site loader | Turab | Day 1 |
+
+## 9. Workflow
+- **Morning:** Fahad's sheet or note for the day lands in `data/`. Turab codes from it.
+- **Evening (15 min call):** Turab shares outputs, Fahad marks planning mistakes; the list becomes next morning's fixes.
+- Fahad can upload files on github.com by drag and drop; no Git needed.
+- End of every session: ask Claude to update this file (Session log, and any changed decision or open item), then commit.
+
+## 10. Session log
+- 2026-12-09 to 12: Fahad's earlier sessions: research, LDA rules extraction, FPro prototype. See `earlier_context.md`.
+- 2026-12-13: Plan set with Turab. Python stack chosen, Rhino dropped for FYP 1. Seven-day plan and task sheet made. Added rules JSON, test pricing, placeholder premiums, dev cost model, LDA approved-scheme benchmarks.

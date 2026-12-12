@@ -1,0 +1,147 @@
+{
+  "_README": "Source: Lahore Development Authority Private Housing Schemes Rules 2014, as amended by Notification SO(H-II)3-2/2016 (Punjab Gazette 26.10.2017). Rule 10(1)(a) planning standards table and Rule 10(1)(b). Check for any later amendments before final thesis submission.",
+  "units": {
+    "sqft_per_marla": 225,
+    "marla_per_kanal": 20,
+    "source": "Rule 2(1)(p) kanal = 20 marla; Rule 2(1)(u) marla = 225 sq ft in Lahore district"
+  },
+  "tiers": [
+    {
+      "name": "Land sub-division (<40 kanal)",
+      "min_kanal": 0,
+      "max_kanal": 40,
+      "open_space_min": 0,
+      "graveyard_min": 0,
+      "commercial_max": 2,
+      "public_building_min": 0,
+      "public_building_max": 10,
+      "max_plot_kanal": 2,
+      "internal_road_min_ft": 30,
+      "major_road_min_ft": 30,
+      "low_income_rule": false,
+      "source": "Rule 10(1)(a) table, column 'Land Sub-division less than 40 kanal'; commercial and public building not compulsory"
+    },
+    {
+      "name": "Land sub-division (40 to <100 kanal)",
+      "min_kanal": 40,
+      "max_kanal": 100,
+      "open_space_min": 5,
+      "graveyard_min": 0,
+      "commercial_max": 3,
+      "public_building_min": 2,
+      "public_building_max": 10,
+      "max_plot_kanal": 2,
+      "internal_road_min_ft": 30,
+      "major_road_min_ft": 40,
+      "low_income_rule": true,
+      "source": "Rule 10(1)(a) table, column 'Land Sub-division 40 kanal to less than 100 kanal'"
+    },
+    {
+      "name": "Private housing scheme (100 to <300 kanal)",
+      "min_kanal": 100,
+      "max_kanal": 300,
+      "open_space_min": 7,
+      "graveyard_min": 2,
+      "commercial_max": 5,
+      "public_building_min": 2,
+      "public_building_max": 10,
+      "max_plot_kanal": 2,
+      "internal_road_min_ft": 30,
+      "major_road_min_ft": 80,
+      "low_income_rule": true,
+      "source": "Rule 3(a) min 100 kanal; Rule 10(1)(a) table, column 'Private Housing Scheme less than 300 kanal'"
+    },
+    {
+      "name": "Private housing scheme (300 to 500 kanal)",
+      "min_kanal": 300,
+      "max_kanal": 500,
+      "open_space_min": 7,
+      "graveyard_min": 2,
+      "commercial_max": 5,
+      "public_building_min": 3,
+      "public_building_max": 10,
+      "max_plot_kanal": 2,
+      "internal_road_min_ft": 30,
+      "major_road_min_ft": 100,
+      "low_income_rule": true,
+      "source": "Rule 10(1)(a) table, column 'Private Housing Scheme 300 to 500 kanal'"
+    },
+    {
+      "name": "Private housing scheme (500 to 1000 kanal)",
+      "min_kanal": 500,
+      "max_kanal": 1000,
+      "open_space_min": 7,
+      "graveyard_min": 2,
+      "commercial_max": 10,
+      "public_building_min": 4,
+      "public_building_max": 10,
+      "max_plot_kanal": 2,
+      "internal_road_min_ft": 30,
+      "major_road_min_ft": 120,
+      "low_income_rule": true,
+      "source": "Rule 10(1)(a) table, column 'Above 500 kanal'; major road 120 ft between 500 and 1000 kanal"
+    },
+    {
+      "name": "Private housing scheme (above 1000 kanal)",
+      "min_kanal": 1000,
+      "max_kanal": 1000000,
+      "open_space_min": 7,
+      "graveyard_min": 2,
+      "commercial_max": 10,
+      "public_building_min": 4,
+      "public_building_max": 10,
+      "max_plot_kanal": 2,
+      "internal_road_min_ft": 30,
+      "major_road_min_ft": 150,
+      "low_income_rule": true,
+      "source": "Rule 10(1)(a) table, column 'Above 500 kanal'; major road 150 ft above 1000 kanal"
+    }
+  ],
+  "low_income": {
+    "small_plot_min_marla": 3,
+    "small_plot_max_marla": 5,
+    "small_plot_min_share_pct": 10,
+    "source": "Rule 10(1)(b)(viii)(a): 10% of plots for 3 to 5 marla. (b) 10% of remaining plots for low-cost flats is NOT modelled yet."
+  },
+  "design_inputs": {
+    "_note": "Design choices, NOT rules (rules only cap plots at 2 kanal and roads at the minimums). Sizes taken from Biasain / Nafeeshan schemes.",
+    "local_road_ft": 30,
+    "plot_dims_ft": {
+      "5": {
+        "width": 25,
+        "depth": 45
+      },
+      "8": {
+        "width": 30,
+        "depth": 60
+      },
+      "10": {
+        "width": 35,
+        "depth": 65
+      },
+      "20": {
+        "width": 50,
+        "depth": 90
+      }
+    },
+    "commercial_plot_dims_ft": {
+      "2": {
+        "width": 18,
+        "depth": 25
+      },
+      "5": {
+        "width": 30,
+        "depth": 40
+      },
+      "10": {
+        "width": 40,
+        "depth": 60
+      }
+    },
+    "road_widths_ft": {
+      "_note": "Urban Planner defaults. Major road width comes from the Rule 10 category.",
+      "collector": 50,
+      "local": 40
+    }
+  }
+}
