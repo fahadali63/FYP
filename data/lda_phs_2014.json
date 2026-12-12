@@ -143,5 +143,40 @@
       "collector": 50,
       "local": 40
     }
-  }
+  },
+  "additional_requirements": {
+    "_source": "LDA PHS Rules 2014 as amended 2017, checked against docs/rules/LDA_Private_Housing_Schemes_Rules_2014_amended_2017.pdf on 13 Dec 2026",
+    "corner_chamfer_ft": {
+      "plot_up_to_1_kanal": [
+        5,
+        5
+      ],
+      "plot_above_1_kanal": [
+        10,
+        10
+      ],
+      "source": "Rule 9(e)"
+    },
+    "solid_waste_site": {
+      "land_subdivision_40_to_100": "min 5 marla",
+      "phs_below_500": "min 10 marla",
+      "phs_500_plus": "10 marla per 500 kanal",
+      "source": "Rule 10(1)(a) item 7"
+    },
+    "service_area_society_office": {
+      "land_subdivision_40_to_100": "min 5 marla",
+      "phs_up_to_500": "min 10 marla",
+      "phs_above_500": "min 1 kanal",
+      "source": "Rule 10(1)(a) item 10"
+    },
+    "grid_station": "as required by the agency, in addition to public buildings (Rule 10(1)(a) item 8)",
+    "commercial_parking_depth_ft": 30,
+    "commercial_parking_source": "Rule 10(1)(b)(ix): parking at least 30 ft deep along roads for commercial blocks",
+    "low_income": "20 % of plots: 10 % as 3 to 5 marla plots + 10 % of the remaining plots as low-cost flats (Rule 10(1)(b)(viii))",
+    "place_of_worship": "required in every scheme of 40 kanal and above (Rule 10(1)(b)(vi))",
+    "ht_line_green_strip": "as required by the agency (Rule 10(1)(b)(v))",
+    "master_plan_roads": "roads in the master plan / structure plan must be accommodated (Rule 10(1)(b)(i))",
+    "fire_hydrants": "on the main water line in open spaces, commercial centres and at intervals along roads (Rule 10(1)(b)(iii))"
+  },
+  "_rules_status": "LDA PHS Rules 2014 (amended 2017) apply inside LDA's area. The Punjab Private Housing Schemes Rules 2022 (LG&CD, for areas outside development authorities) were amended in June 2026. Check with LDA / supervisor whether anything newer applies to the demo site before the thesis."
 }

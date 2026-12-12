@@ -1,0 +1,104 @@
+{
+ "type": "FeatureCollection",
+ "note": "FYP 1 demo site. 'site_boundary_lonlat' is WGS84 from Google Earth. 'site_boundary_ft' is the same polygon in local feet (equirectangular projection), origin at the south-west corner of its bounding box.",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "site_boundary_lonlat",
+    "name": "Test Area",
+    "area_kanal": 272.3
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       74.38228080234066,
+       31.43225215544761
+      ],
+      [
+       74.38463288486005,
+       31.43161263295679
+      ],
+      [
+       74.3858486203817,
+       31.43504023375971
+      ],
+      [
+       74.38453728701982,
+       31.43566470195535
+      ],
+      [
+       74.38377920873349,
+       31.43593791424541
+      ],
+      [
+       74.3835893585266,
+       31.43682974173723
+      ],
+      [
+       74.38329239751211,
+       31.43702759823175
+      ],
+      [
+       74.38228080234066,
+       31.43225215544761
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "site_boundary_ft",
+    "name": "Test Area",
+    "area_kanal": 272.3,
+    "origin_lonlat": [
+     74.38228080234066,
+     31.43161263295679
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.0,
+       233.31
+      ],
+      [
+       732.14,
+       0.0
+      ],
+      [
+       1110.56,
+       1250.43
+      ],
+      [
+       702.38,
+       1478.25
+      ],
+      [
+       466.41,
+       1577.92
+      ],
+      [
+       407.32,
+       1903.27
+      ],
+      [
+       314.88,
+       1975.45
+      ],
+      [
+       0.0,
+       233.31
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

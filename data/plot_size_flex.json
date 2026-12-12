@@ -1,0 +1,28 @@
+{
+  "_README": "How real Lahore layouts stretch plot sizes, measured from the plot hatches in docs/references/biasain/dxf (Serene Residencia and Nafeeshan Ph-1, all design versions in each drawing, duplicates removed). Use it to let the generator stretch plots instead of leaving slivers. Fahad's rule: a 25x50 plot can still count as 5 marla when the geometry needs it.",
+
+  "measured": {
+    "5 marla (25x45)": {"nafeeshan_plots": 2977, "irregular_pct": 9, "common": ["25x45", "25.5x45", "26x45", "26.5x45", "28x45", "33x45 corner"], "serene_plots": 2277, "serene_common": ["25x45", "25.5x45", "29x45", "32.5x45"]},
+    "8 marla (30x60)": {"nafeeshan_plots": 1083, "irregular_pct": 7, "common": ["30x60", "30.5x60", "30x61", "36x60.5"], "serene_extras": ["35x60", "40x60", "44x60", "50x60 end plots"]},
+    "10 marla (35x65)": {"nafeeshan_plots": 1027, "irregular_pct": 27, "common": ["35x65", "35x68 and shorter 35x41 to 35x53 on angled ends"], "serene_extras": ["54.5x65 end plots"]},
+    "1 kanal (50x90)": {"nafeeshan_plots": 634, "irregular_pct": 25, "common": ["50x90", "51x90", "50x93.5", "50x97", "50x99"], "serene_extras": ["58x90", "large corner plots 90x110 to 90x129"]}
+  },
+
+  "findings": [
+    "Most plots are exact, but every size has stretched versions: width +0.5 to +8 ft is common, and end or corner plots absorb leftover row length.",
+    "Small plots are rarely irregular (4 to 9 %); 10 marla and 1 kanal plots are irregular 25 to 32 % of the time because they sit on curved and angled edges.",
+    "Depth stays fixed far more often than width: designers keep the block depth and stretch the frontage.",
+    "Short angled-end plots are kept and sold (e.g. 35x41 to 35x53 at a 10 marla row end) rather than turned into green."
+  ],
+
+  "rule_for_generator": {
+    "size_class_by_area": "A plot belongs to the class whose nominal area is the largest one not above its own area, within the band below.",
+    "area_band_pct_of_nominal": [-5, 30],
+    "min_frontage_ft": "nominal width (25, 30, 35, 50, ...)",
+    "depth_tolerance_ft": [-5, 10],
+    "row_leftover": "Spread leftover row length over the end and corner plots up to +30 % area; beyond that add one more plot of a smaller class; only then leave green.",
+    "irregular_plots": "Allowed on curved or angled block ends if area is inside the band and the plot has a regular frontage on a road.",
+    "examples": ["25x50 = 5.56 marla counts as 5 marla", "29x45 = 5.8 marla counts as 5 marla", "50x99 = 22 marla counts as 1 kanal", "35x53 = 8.2 marla counts as 8 marla, not 10"],
+    "status": "Draft from measured data. Fahad to confirm the band (+30 %) and depth tolerance."
+  }
+}

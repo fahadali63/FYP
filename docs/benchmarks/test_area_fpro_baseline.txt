@@ -1,0 +1,31 @@
+FPro URBAN PLANNER
+Site: 272.3 kanal (5446 marla) | Private housing scheme (100 to <300 kanal)
+Road widths: major 80 ft, local 30 ft
+
+AREA STATEMENT (Rule 9(l))
+Residential (plots)                   146.4 kanal   53.7%
+Commercial                              8.2 kanal    3.0%
+Open spaces (parks)                    19.5 kanal    7.2%
+Roads                                  76.1 kanal   28.0%
+Graveyard                               6.0 kanal    2.2%
+Public buildings                        6.4 kanal    2.3%
+Other (block remainders, edges)         9.8 kanal    3.6%
+
+PLOTS
+5 marla    248
+8 marla    34
+10 marla   45
+1 kanal    48
+Total      375
+Commercial plots: 40x60 ft: 14
+
+COMPLIANCE (LDA PHS Rules 2014, Rule 10)
+[PASS] Open space (parks) 7.2% (min 7%)
+[PASS] Graveyard 2.2% (min 2%)
+[PASS] Commercial 3.0% (max 5%)
+[PASS] Public buildings 2.3% (2% to 10%)
+[PASS] Major road 80 ft (min 80 ft)
+[PASS] Local roads 30 ft (min 30 ft)
+[PASS] Largest plot 1 kanal (max 2 kanal)
+[PASS] 3-5 marla plots 66.1% of plots (min 10%)
+Score: 8/8
