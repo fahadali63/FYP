@@ -39,11 +39,12 @@ https://claude.ai/artifact/RmfWsKkVAJuUipECbr2izg
 
 ## 3. Decisions
 
-1. **Start from scratch.** FPro (Fahad's earlier Rhino/Grasshopper prototype) is reference code and lessons only. See `earlier_context.md`. Its code (v0.3.1) is in `claude duet/FPro/` and its engine runs without Rhino. What it has, and its baseline on our demo site, is in `docs/fpro_review.md`. Open question for Day 1: copy its rules, report and depth-fitting parts into `src/` to save about two days (team to decide).
+1. **Hybrid: our plan + FPro's engine parts** (recommended 13 Dec when Turab asked which is better). Our plan defines the product: web app, several generators (grid, cul-de-sac, loop, radial), optimizer, profit. FPro (`claude duet/FPro/`, runs without Rhino) supplies working starting code: `rules.py`, `report.py` (area statement + Rule 10 checks) and from `planner.py` the block-depth plot fitting and frontage check. Drop FPro's Rhino wrappers, grid-only skeleton and row-based mix. FPro on the demo site (375 plots, 8/8 rules) is the baseline to beat. See `docs/fpro_review.md`.
 2. **Stack for FYP 1: Python, no Rhino.** This replaces decision 1 in `earlier_context.md` (Rhino + Grasshopper). Reasons: no licence, examiners can open a web link, everything is free.
 3. **No AI model training.** No dataset of digitised Lahore layouts exists, and it is not needed. The method is rule-based layout generators plus an optimizer, which is also easier to defend in the viva.
 4. **Demo site:** `data/sites/test_area.geojson` (from Fahad's `Test Area.kmz`), 272.3 kanal, so the PHS 100 to <300 kanal rules apply: open space ≥ 7 %, graveyard ≥ 2 %, commercial ≤ 5 %, public buildings 2 to 10 %, major road ≥ 80 ft.
-5. **Plot sizes are flexible:** a plot keeps its size class when its area is within -5 % to +30 % of nominal (e.g. 25×50 still counts as 5 marla). See `data/plot_size_flex.json`. Band to be confirmed by Fahad.
+5. **Plot sizes are flexible and priced by actual area:** plots are sold per square foot, so a stretched plot just earns more; no upper cap. A plot's class (for the schedule) is the largest standard size not above its area (25×50 is a 5 marla plot), with a floor of -5 %. See `data/plot_size_flex.json`. Confirmed by Fahad.
+7. **Rules:** LDA PHS Rules 2014 (amended 2017) apply to the demo site. Confirmed by Fahad.
 6. **Collaboration:** two separate Claude Pro accounts (Pro cannot share Claude Projects). This repo is the shared brain. Turab uses Claude Code on the repo; Fahad uses a Claude Project with this file and the rules PDF uploaded.
 
 ## 4. Stack
@@ -68,7 +69,7 @@ https://claude.ai/artifact/RmfWsKkVAJuUipECbr2izg
 5. **Land-use placement:** commercial on major-road frontage and entrance, park central or at the roundabout (more park-facing plots), graveyard at a back edge, public buildings near the entrance. Sized to Rule 10 minimums.
 6. **Plot cutting:** best-fitting plot size per block from `design_inputs.plot_dims_ft`; leftover row length is spread over end and corner plots within the size band (`data/plot_size_flex.json`), then a smaller plot is tried, and only then the piece becomes green space (counts toward open space).
 7. **Compliance:** PASS / FAIL per Rule 10 item. A FAIL rejects the option.
-8. **Profit:** revenue (plot price per marla × marla, plus premiums, plus commercial) minus land cost minus development cost.
+8. **Profit:** revenue (rate per sq ft × actual plot area, plus premiums, plus commercial) minus land cost minus development cost.
 9. **Design score:** road hierarchy, cul-de-sac length, walking distance to a park, plot regularity, land wasted. Weights come from Fahad's checklist.
 
 ### Layout generators (one module each)
@@ -132,7 +133,7 @@ All: internal roads min 30 ft, largest plot 2 kanal, at least 10 % of plots 3 to
 Design defaults (not rules): local road 40 ft, collector 50 ft. Plots 5 M 25×45, 8 M 30×60, 10 M 35×65, 20 M 50×90 ft. Commercial 2 M 18×25, 5 M 30×40, 10 M 40×60 ft (from Biasain / Nafeeshan).
 Also in the rules (now in `additional_requirements`): corner chamfer 5×5 ft up to 1 kanal and 10×10 ft above (Rule 9(e)); solid waste site min 10 marla (Rule 10 item 7); society office min 10 marla, 1 kanal above 500 kanal (item 10); grid station as the agency requires; 30 ft deep parking along commercial (10(1)(b)(ix)); a place of worship; HT-line green strip; 20 % low income = 10 % 3 to 5 marla plots + 10 % of the rest as low-cost flats.
 
-**Which rules apply:** inside LDA's area, the LDA PHS Rules 2014 (amended 2017). The Punjab Private Housing Schemes Rules 2022 apply outside development authorities and were amended in June 2026 (four scheme categories, stricter land use). Confirm with the supervisor that nothing newer applies to the demo site.
+**Which rules apply:** the LDA PHS Rules 2014 (amended 2017), confirmed for the demo site. The Punjab Private Housing Schemes Rules 2022 (amended June 2026) cover areas outside development authorities.
 
 ### 6.2 Sale rates (test pricing)
 Observed (Zameen.com price index, PKR per marla):
@@ -181,7 +182,7 @@ Rough sanity check (200 kanal, peri-urban prices, 45 % saleable): revenue about 
 | Residential plots | 571 (1.09 per kanal) | 501 |
 | Commercial plots | 48 | 81 |
 
-Target for the generator on this site: at least 571 residential plots with road share at or under 32 %. The DXFs are now in `docs/references/biasain/dxf/`, but the `Boundary` layer is drawn as many separate segments that do not close, and each file holds several design versions. To use it as a test site, Fahad draws one closed polyline round the approved boundary (PEDIT → Join) on a layer named `SITE` and re-exports.
+**Why this boundary matters:** running the generator on the exact land that two human teams designed gives a like-for-like result for the thesis validation ("on the same land the tool gets X plots against 571 and 501"). It does not block the demo; any approved scheme with a clean boundary would do. Target for the generator on this site: at least 571 residential plots with road share at or under 32 %. The DXFs are now in `docs/references/biasain/dxf/`, but the `Boundary` layer is drawn as many separate segments that do not close, and each file holds several design versions. To use it as a test site, Fahad draws one closed polyline round the approved boundary (PEDIT → Join) on a layer named `SITE` and re-exports.
 
 **Demo site baseline (FPro v0.3.1, 272.3 kanal):** 375 plots (1.38 per kanal), residential 53.7 %, roads 28.0 %, all Rule 10 checks pass, but plain grid, commercial only 3 % and in an inner block, 66 % of plots 5 marla. The FYP generator must beat this on plots per kanal and profit and look like a designed scheme. Target from LDA schemes approved since 2015: 1.57 plots per kanal.
 
@@ -210,15 +211,13 @@ Full notes in `docs/reference_layouts.md`. The short version:
 | ~~Demo site KML~~ Done: `data/sites/test_area.geojson` | Fahad | Done |
 | Raw land price per kanal for that site | Fahad | Day 3 |
 | Premium reference files → replace `premiums.json` | Fahad | Day 3 |
-| ~~LDA rules PDF into `docs/`~~ Done. Still to do: confirm with supervisor that no rules newer than 2017 apply in LDA's area | Fahad | Day 2 |
+| ~~LDA rules PDF into `docs/`, confirm which rules apply~~ Done | Fahad | Done |
 | Cul-de-sac specs: max length, turning circle, plots per cul-de-sac | Fahad | Day 4 |
 | Design score checklist with weights | Fahad | Day 5 |
 | ~~2 or 3 approved layout plans~~ Done (`docs/references/`) | Fahad | Done |
 | Replace dev cost unit rates with MRS or quote | Fahad + CA partner | FYP 2 |
 | Repo structure, requirements.txt, site loader | Turab | Day 1 |
 | ~~Export Serene / Nafeeshan to DXF~~ Done. Next: draw one closed boundary polyline on layer `SITE` in one of them and re-export | Fahad | Day 3 |
-| Confirm the plot size band (-5 % to +30 %) in `data/plot_size_flex.json` | Fahad | Day 2 |
-| Decide whether to reuse FPro parts (`docs/fpro_review.md`) | Both | Day 1 |
 | Pick the default plot size set from `data/plot_catalog.json` | Fahad | Day 2 |
 | Recheck the FA Avenue neighbourhood plot schedule (sheet says 1,174 total but 891 at 7 marla) | Fahad | Before slides |
 
@@ -233,3 +232,4 @@ Full notes in `docs/reference_layouts.md`. The short version:
 - 2026-12-13: Plan set with Turab. Python stack chosen, Rhino dropped for FYP 1. Seven-day plan and task sheet made. Added rules JSON, test pricing, placeholder premiums, dev cost model, LDA approved-scheme benchmarks.
 - 2026-12-13 (later): Reviewed Biasain folders on Fahad's PC, FA Avenue studio sheets and 8 market / LDA layout maps. Added `docs/reference_layouts.md`, `docs/references/`, `data/plot_catalog.json`, survey site GeoJSON. Found that Serene Residencia and Nafeeshan Ph-1 are the same 524 kanal site (benchmark pair).
 - 2026-12-13 (02:15): Added demo site (Test Area, 272.3 kanal), LDA rules PDF and checked the rules JSON against it (added chamfers, solid waste, society office, commercial parking, low-income detail), Serene and Nafeeshan DXFs, measured plot-size stretching from them (`data/plot_size_flex.json`), reviewed FPro and ran it on the demo site as the baseline (375 plots, 8/8 rules).
+- 2026-12-13 (02:20): Decided hybrid (our plan + FPro engine parts). Plot sizes: no upper cap, price by actual sq ft. LDA 2014 rules confirmed for the demo site.

@@ -39,5 +39,5 @@ Plots 52 to 57 % of site, roads 27 to 29 %, all 8 Rule 10 checks pass, no plot w
 - Leftover edge pieces (3.6 %) at the angled north and east edges, where stretched plots (`data/plot_size_flex.json`) would sell.
 - Missing checks: solid waste site, society office, chamfers, 30 ft commercial parking, low-cost flats.
 
-## Decision for Fahad and Turab
-The team decided the FYP generator starts from scratch. That still holds. One option worth discussing on Day 1: Turab copies `rules.py`, `report.py` and parts of `planner.py` (block depth fitting, frontage check) into `src/` as a starting point and rewrites the rest. It would save about two days, which could go into the non-grid generators, smart land-use placement, flexible plot sizes, profit and the web app. Either way, use the FPro baseline above as the benchmark.
+## Decision (13 Dec 2026): hybrid
+Turab starts by copying `rules.py`, `report.py` and parts of `planner.py` (block depth fitting, frontage check) into `src/` as a starting point and rewrites the rest. This saves about two days, which go into the non-grid generators, smart land-use placement, flexible plot sizes, profit and the web app. Either way, use the FPro baseline above as the benchmark.
