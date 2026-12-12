@@ -1,0 +1,149 @@
+======================================================================
+irregular_150k: 13 options in 0.07s
+#    angle  block  spine plots  sell%   road%  open%  rules
+-----------------------------------------------------------
+0    0      500    0.5   208    58.8    29.3   11.8   5/5 PASS
+1    0      500    0.65  202    56.8    31.5   11.6   5/5 PASS
+2    0      500    0.35  199    56.2    31.5   12.3   5/5 PASS
+3    0      400    0.35  197    55.7    31.5   12.8   5/5 PASS
+4    0      600    0.65  206    54.9    29.7   15.5   5/5 PASS
+
+FPro LAYOUT OPTION 0
+Site: 150.0 kanal (3000 marla)
+Category: Private housing scheme (100 to <300 kanal)
+Settings: direction 0 deg, block length 500 ft, spine at 50%, streets 30 ft, major road 80 ft
+
+AREA STATEMENT (Rule 9(l))
+Residential (plots)                                           88.3 kanal  58.8%
+Commercial                                                     0.0 kanal   0.0%
+Roads                                                         44.0 kanal  29.3%
+Reserved blocks: open space / graveyard / public buildings     0.0 kanal   0.0%
+Other open land (edges, block corners)                        17.7 kanal  11.8%
+Required minimum split of reserved land: Open space 7%, Graveyard 2%, Public buildings 2%
+
+PLOTS
+5 marla    128
+10 marla   48
+1 kanal    32
+Total      208
+
+COMPLIANCE (LDA PHS Rules 2014, Rule 10)
+[PASS] Open space + graveyard + public buildings land: 11.8% (min 11%)
+[PASS] Internal roads 30 ft (min 30 ft)
+[PASS] Major road 80 ft (min 80 ft)
+[PASS] Largest plot 1 kanal (max 2 kanal)
+[PASS] 3-5 marla plots: 61.5% of plots (min 10%)
+Not checked yet: commercial %, solid waste site, service area, low-cost flats, corner chamfers.
+
+======================================================================
+tilted_250k: 42 options in 0.18s
+#    angle  block  spine plots  sell%   road%  open%  rules
+-----------------------------------------------------------
+0    0      800    0.35  362    63.4    25.1   11.5   5/5 PASS
+1    90     800    0.65  336    63.3    25.4   11.3   5/5 PASS
+2    90     600    0.5   333    62.8    25.7   11.5   5/5 PASS
+3    90     800    0.35  327    62.0    26.0   12.0   5/5 PASS
+4    0      500    0.65  357    61.7    27.2   11.1   5/5 PASS
+
+FPro LAYOUT OPTION 0
+Site: 250.0 kanal (5000 marla)
+Category: Private housing scheme (100 to <300 kanal)
+Settings: direction 0 deg, block length 800 ft, spine at 35%, streets 30 ft, major road 80 ft
+
+AREA STATEMENT (Rule 9(l))
+Residential (plots)                                          158.4 kanal  63.4%
+Commercial                                                     0.0 kanal   0.0%
+Roads                                                         62.8 kanal  25.1%
+Reserved blocks: open space / graveyard / public buildings     6.6 kanal   2.6%
+Other open land (edges, block corners)                        22.2 kanal   8.9%
+Required minimum split of reserved land: Open space 7%, Graveyard 2%, Public buildings 2%
+
+PLOTS
+5 marla    189
+10 marla   125
+1 kanal    48
+Total      362
+
+COMPLIANCE (LDA PHS Rules 2014, Rule 10)
+[PASS] Open space + graveyard + public buildings land: 11.5% (min 11%)
+[PASS] Internal roads 30 ft (min 30 ft)
+[PASS] Major road 80 ft (min 80 ft)
+[PASS] Largest plot 1 kanal (max 2 kanal)
+[PASS] 3-5 marla plots: 52.2% of plots (min 10%)
+Not checked yet: commercial %, solid waste site, service area, low-cost flats, corner chamfers.
+
+======================================================================
+lshape_120k: 12 options in 0.05s
+#    angle  block  spine plots  sell%   road%  open%  rules
+-----------------------------------------------------------
+0    90     500    0.65  177    57.1    31.5   11.4   5/5 PASS
+1    90     400    0.65  172    55.7    33.2   11.1   5/5 PASS
+2    90     400    0.5   162    52.8    34.5   12.7   5/5 PASS
+3    0      400    0.65  168    52.7    34.4   12.9   5/5 PASS
+4    0      600    0.65  174    52.6    32.6   14.8   5/5 PASS
+
+FPro LAYOUT OPTION 0
+Site: 120.0 kanal (2400 marla)
+Category: Private housing scheme (100 to <300 kanal)
+Settings: direction 90 deg, block length 500 ft, spine at 65%, streets 30 ft, major road 80 ft
+
+AREA STATEMENT (Rule 9(l))
+Residential (plots)                                           68.5 kanal  57.1%
+Commercial                                                     0.0 kanal   0.0%
+Roads                                                         37.8 kanal  31.5%
+Reserved blocks: open space / graveyard / public buildings     3.5 kanal   2.9%
+Other open land (edges, block corners)                        10.1 kanal   8.5%
+Required minimum split of reserved land: Open space 7%, Graveyard 2%, Public buildings 2%
+
+PLOTS
+5 marla    109
+10 marla   54
+1 kanal    14
+Total      177
+
+COMPLIANCE (LDA PHS Rules 2014, Rule 10)
+[PASS] Open space + graveyard + public buildings land: 11.4% (min 11%)
+[PASS] Internal roads 30 ft (min 30 ft)
+[PASS] Major road 80 ft (min 80 ft)
+[PASS] Largest plot 1 kanal (max 2 kanal)
+[PASS] 3-5 marla plots: 61.6% of plots (min 10%)
+Not checked yet: commercial %, solid waste site, service area, low-cost flats, corner chamfers.
+
+======================================================================
+subdivision_60k: 12 options in 0.07s
+#    angle  block  spine plots  sell%   road%  open%  rules
+-----------------------------------------------------------
+0    87.8   400    0.5   76     53.5    37.4   9.1    6/6 PASS
+1    90     400    0.5   76     53.5    36.2   10.3   6/6 PASS
+2    87.8   400    0.35  70     48.5    37.4   14.1   6/6 PASS
+3    87.8   400    0.65  70     48.5    37.4   14.1   6/6 PASS
+4    90     400    0.35  70     48.5    36.2   15.3   6/6 PASS
+
+FPro LAYOUT OPTION 0
+Site: 60.0 kanal (1200 marla)
+Category: Land sub-division (40 to <100 kanal)
+Settings: direction 87.8 deg, block length 400 ft, spine at 50%, streets 30 ft, major road 40 ft
+
+AREA STATEMENT (Rule 9(l))
+Residential (plots)                                           32.1 kanal  53.5%
+Commercial                                                     0.0 kanal   0.0%
+Roads                                                         22.5 kanal  37.4%
+Reserved blocks: open space / graveyard / public buildings     0.0 kanal   0.0%
+Other open land (edges, block corners)                         5.5 kanal   9.1%
+Required minimum split of reserved land: Open space 5%, Graveyard 0%, Public buildings 2%
+
+PLOTS
+5 marla    48
+10 marla   16
+1 kanal    12
+Total      76
+
+COMPLIANCE (LDA PHS Rules 2014, Rule 10)
+[PASS] Open space + graveyard + public buildings land: 9.1% (min 7%)
+[PASS] Internal roads 30 ft (min 30 ft)
+[PASS] Major road 40 ft (min 40 ft)
+[PASS] Largest plot 1 kanal (max 2 kanal)
+[PASS] 3-5 marla plots: 63.2% of plots (min 10%)
+[PASS] Note: under 100 kanal = land sub-division (Rule 3)
+Not checked yet: commercial %, solid waste site, service area, low-cost flats, corner chamfers.
+

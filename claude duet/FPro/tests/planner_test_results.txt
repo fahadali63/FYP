@@ -1,0 +1,175 @@
+======================================================================
+irregular_150k  (0.37s)
+FPro URBAN PLANNER
+Site: 150.0 kanal (3000 marla) | Private housing scheme (100 to <300 kanal)
+Road widths: major 80 ft, local 30 ft
+
+AREA STATEMENT (Rule 9(l))
+Residential (plots)                    78.1 kanal   52.0%
+Commercial                              4.5 kanal    3.0%
+Open spaces (parks)                    10.8 kanal    7.2%
+Roads                                  42.3 kanal   28.2%
+Graveyard                               3.3 kanal    2.2%
+Public buildings                        3.2 kanal    2.2%
+Other (block remainders, edges)         7.9 kanal    5.3%
+
+PLOTS
+5 marla    103
+8 marla    24
+10 marla   39
+1 kanal    23
+Total      189
+Commercial plots: 40x60 ft: 6
+
+COMPLIANCE (LDA PHS Rules 2014, Rule 10)
+[PASS] Open space (parks) 7.2% (min 7%)
+[PASS] Graveyard 2.2% (min 2%)
+[PASS] Commercial 3.0% (max 5%)
+[PASS] Public buildings 2.2% (2% to 10%)
+[PASS] Major road 80 ft (min 80 ft)
+[PASS] Local roads 30 ft (min 30 ft)
+[PASS] Largest plot 1 kanal (max 2 kanal)
+[PASS] 3-5 marla plots 54.5% of plots (min 10%)
+Score: 8/8
+======================================================================
+tilted_250k  (0.81s)
+FPro URBAN PLANNER
+Site: 250.0 kanal (5000 marla) | Private housing scheme (100 to <300 kanal)
+Road widths: major 80 ft, local 30 ft
+
+AREA STATEMENT (Rule 9(l))
+Residential (plots)                   136.3 kanal   54.5%
+Commercial                              7.5 kanal    3.0%
+Open spaces (parks)                    18.0 kanal    7.2%
+Roads                                  69.0 kanal   27.6%
+Graveyard                               5.5 kanal    2.2%
+Public buildings                        5.4 kanal    2.2%
+Other (block remainders, edges)         8.4 kanal    3.4%
+
+PLOTS
+5 marla    292
+8 marla    45
+10 marla   48
+1 kanal    21
+Total      406
+Commercial plots: 40x60 ft: 12
+
+COMPLIANCE (LDA PHS Rules 2014, Rule 10)
+[PASS] Open space (parks) 7.2% (min 7%)
+[PASS] Graveyard 2.2% (min 2%)
+[PASS] Commercial 3.0% (max 5%)
+[PASS] Public buildings 2.2% (2% to 10%)
+[PASS] Major road 80 ft (min 80 ft)
+[PASS] Local roads 30 ft (min 30 ft)
+[PASS] Largest plot 1 kanal (max 2 kanal)
+[PASS] 3-5 marla plots 71.9% of plots (min 10%)
+Score: 8/8
+======================================================================
+lshape_120k  (0.50s)
+FPro URBAN PLANNER
+Site: 120.0 kanal (2400 marla) | Private housing scheme (100 to <300 kanal)
+Road widths: major 80 ft, local 30 ft
+
+AREA STATEMENT (Rule 9(l))
+Residential (plots)                    62.8 kanal   52.4%
+Commercial                              3.7 kanal    3.1%
+Open spaces (parks)                     8.7 kanal    7.3%
+Roads                                  35.2 kanal   29.4%
+Graveyard                               2.6 kanal    2.2%
+Public buildings                        2.7 kanal    2.3%
+Other (block remainders, edges)         4.2 kanal    3.5%
+
+PLOTS
+5 marla    98
+8 marla    24
+10 marla   41
+1 kanal    8
+Total      171
+Commercial plots: 40x60 ft: 4
+
+COMPLIANCE (LDA PHS Rules 2014, Rule 10)
+[PASS] Open space (parks) 7.3% (min 7%)
+[PASS] Graveyard 2.2% (min 2%)
+[PASS] Commercial 3.1% (max 5%)
+[PASS] Public buildings 2.3% (2% to 10%)
+[PASS] Major road 80 ft (min 80 ft)
+[PASS] Local roads 30 ft (min 30 ft)
+[PASS] Largest plot 1 kanal (max 2 kanal)
+[PASS] 3-5 marla plots 57.3% of plots (min 10%)
+Score: 8/8
+
+WARNINGS
+B10: too shallow (11 ft) for any plot size
+B11: too shallow (7 ft) for any plot size
+B12: no road along its long sides
+======================================================================
+large_420k  (1.59s)
+FPro URBAN PLANNER
+Site: 420.0 kanal (8400 marla) | Private housing scheme (300 to 500 kanal)
+Road widths: major 100 ft, local 30 ft
+
+AREA STATEMENT (Rule 9(l))
+Residential (plots)                   223.4 kanal   53.2%
+Commercial                             12.6 kanal    3.0%
+Open spaces (parks)                    30.0 kanal    7.2%
+Roads                                 119.4 kanal   28.4%
+Graveyard                               9.0 kanal    2.2%
+Public buildings                       13.6 kanal    3.2%
+Other (block remainders, edges)        12.0 kanal    2.8%
+
+PLOTS
+5 marla    358
+8 marla    92
+10 marla   103
+1 kanal    45
+Total      598
+Commercial plots: 40x60 ft: 14
+
+COMPLIANCE (LDA PHS Rules 2014, Rule 10)
+[PASS] Open space (parks) 7.2% (min 7%)
+[PASS] Graveyard 2.2% (min 2%)
+[PASS] Commercial 3.0% (max 5%)
+[PASS] Public buildings 3.2% (3% to 10%)
+[PASS] Major road 100 ft (min 100 ft)
+[PASS] Local roads 30 ft (min 30 ft)
+[PASS] Largest plot 1 kanal (max 2 kanal)
+[PASS] 3-5 marla plots 59.9% of plots (min 10%)
+Score: 8/8
+
+WARNINGS
+B25: road on one side only and 125 ft deep: a street on the other side would add a second row
+B32: no road along its long sides
+B33: too shallow (34 ft) for any plot size
+B34: no road along its long sides
+======================================================================
+subdivision_60k  (0.20s)
+FPro URBAN PLANNER
+Site: 60.0 kanal (1200 marla) | Land sub-division (40 to <100 kanal)
+Road widths: major 40 ft, local 30 ft
+
+AREA STATEMENT (Rule 9(l))
+Residential (plots)                    34.1 kanal   56.8%
+Commercial                              1.6 kanal    2.7%
+Open spaces (parks)                     3.1 kanal    5.2%
+Roads                                  16.1 kanal   26.9%
+Graveyard                               0.0 kanal    0.0%
+Public buildings                        1.3 kanal    2.2%
+Other (block remainders, edges)         3.8 kanal    6.3%
+
+PLOTS
+5 marla    81
+8 marla    8
+10 marla   21
+Total      110
+Commercial plots: 30x40 ft: 4
+
+COMPLIANCE (LDA PHS Rules 2014, Rule 10)
+[PASS] Open space (parks) 5.2% (min 5%)
+[PASS] Graveyard 0.0% (min 0%)
+[PASS] Commercial 2.7% (max 3%)
+[PASS] Public buildings 2.2% (2% to 10%)
+[PASS] Major road 40 ft (min 40 ft)
+[PASS] Local roads 30 ft (min 30 ft)
+[PASS] Largest plot 10 marla (max 2 kanal)
+[PASS] 3-5 marla plots 73.6% of plots (min 10%)
+Score: 8/8
