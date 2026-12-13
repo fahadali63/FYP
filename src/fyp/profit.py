@@ -149,7 +149,9 @@ def evaluate(opt, scenario=None, land_cost_per_kanal=None):
     }
     dev = dev_cost.estimate(kanal, layout=layout)
     land_known = land_cost_per_kanal is not None
-    land = (land_cost_per_kanal or 0) * kanal
+    if not land_known:                     # proxy from data/pricing_reference.json
+        land_cost_per_kanal = (_json("pricing_reference.json").get("land_cost_per_kanal") or {}).get("value") or 0
+    land = land_cost_per_kanal * kanal
     revenue = res_rev + res_prem + com_rev + com_prem
     cost = dev["total_pkr"] + land
     profit = revenue - cost
@@ -161,7 +163,7 @@ def evaluate(opt, scenario=None, land_cost_per_kanal=None):
         "revenue": revenue,
         "development_cost": dev["total_pkr"],
         "development_per_gross_kanal": dev["per_gross_kanal"],
-        "land_cost": land, "land_cost_known": land_known,
+        "land_cost": land, "land_cost_known": land_known, "land_cost_per_kanal": land_cost_per_kanal,
         "cost": cost, "profit": profit,
         "margin_pct": 100 * profit / revenue if revenue else 0.0,
         "roi_pct": 100 * profit / cost if cost else 0.0,
@@ -181,7 +183,7 @@ def report_lines(m):
         "  + premiums             %s" % cr(m["commercial_premiums"]),
         "Revenue                  %s" % cr(m["revenue"]),
         "Development cost         %s  (Rs %.1f lakh per gross kanal)" % (cr(m["development_cost"]), m["development_per_gross_kanal"] / 1e5),
-        "Land cost                %s%s" % (cr(m["land_cost"]), "" if m["land_cost_known"] else "  (NOT SET: profit is before land)"),
+        "Land cost                %s%s" % (cr(m["land_cost"]), "" if m["land_cost_known"] else "  (proxy %.0f lakh/kanal, set the real rate)" % (m["land_cost_per_kanal"] / 1e5)),
         "Profit                   %s  (margin %.1f %%, ROI %.1f %%)" % (cr(m["profit"]), m["margin_pct"], m["roi_pct"]),
         "Premium plots: %d corner, %d park-facing, %d on the main boulevard" % (
             m["premium_plots"].get("corner", 0), m["premium_plots"].get("park_facing", 0),

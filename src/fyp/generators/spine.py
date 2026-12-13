@@ -20,8 +20,15 @@ from .base import BandPicker, Builder, place_amenities, street_w, SQFT_KANAL
 
 BIG = 20000.0
 
+# Cul-de-sac design values (data/culdesac_spec.json): the LDA PHS Rules 2014 set no cul-de-sac
+# standard, so these follow the reference codes recorded in that file.
+import json as _json
+import os as _os
+CUL = _json.load(open(_os.path.join(_os.path.dirname(__file__), "..", "..", "..", "data", "culdesac_spec.json")))["design_values"]
+
 
 def generate(site, entrance, rules, mix, opts=None):
+    """opts['culdesac']=True turns the outer cross streets into cul-de-sac pairs."""
     B = Builder(site, entrance, rules, opts)
     o, L, dims = B.o, B.L, rules.plot_dims
     Wsp, Wmaj = B.Wcol, B.Wmaj
@@ -130,8 +137,9 @@ def generate(site, entrance, rules, mix, opts=None):
             spine_comm_sides.add(bside)
 
     # ---- plot bands parallel to the spine
+    cul = (opts or {}).get("culdesac")
     pick = BandPicker(mix, dims)
-    lines = []
+    bands = []                                   # (y in spine frame, street width, first band?)
     for s in (1, -1):
         y = hw
         first = True
@@ -149,7 +157,7 @@ def generate(site, entrance, rules, mix, opts=None):
             yc = y + 2 * d + ws / 2
             if yc + ws / 2 + dims[min(dims)][1] - 5 > limit:          # no room for a row behind it
                 break
-            lines.append((sp2loc(LineString([(-BIG, s * yc), (BIG, s * yc)])), ws))
+            bands.append((s * yc, ws, first))
             y = yc + ws / 2
             first = False
     # cross streets: either side of the civic block, then every block_len
@@ -158,10 +166,52 @@ def generate(site, entrance, rules, mix, opts=None):
     while x < max(abs(mnx), mxx):
         xs += [x, -x]
         x += o["block_len"] + 40
-    for xx in xs:
-        lines.append((sp2loc(LineString([(xx, -BIG), (xx, BIG)])), 40.0))
+    lines = [(sp2loc(LineString([(xx, -BIG), (xx, BIG)])), 40.0) for xx in xs]
+    bulbs = []
+    R, Lmax, Lmin = CUL["bulb_radius_ft"], CUL["max_length_ft"], CUL["min_length_ft"]
+    cuts = sorted(xs)
+    for yb, ws, first in bands:
+        if not cul or first:                      # band streets run through (first band always does)
+            lines.append((sp2loc(LineString([(-BIG, yb), (BIG, yb)])), ws))
+            continue
+        # cul-de-sac mode: between two cross streets the band street becomes two closes that
+        # meet back to back; past the last cross street it is one close if it fits, else through
+        row = LineString([(mnx - 10, yb), (mxx + 10, yb)]).intersection(Ls)
+        if row.is_empty:
+            continue
+        x0, x1 = row.bounds[0], row.bounds[2]
+        edges = [x0] + [c for c in cuts if x0 < c < x1] + [x1]
+        for xa, xb in zip(edges[:-1], edges[1:]):
+            open_a, open_b = xa in cuts, xb in cuts
+            span = xb - xa
+            if open_a and open_b:
+                Lc = min(Lmax, span / 2 - R - 30)
+                if Lc < Lmin:
+                    lines.append((sp2loc(LineString([(xa, yb), (xb, yb)])), ws))
+                    continue
+                for x_from, dx in ((xa, 1), (xb, -1)):
+                    lines.append((sp2loc(LineString([(x_from, yb), (x_from + dx * Lc, yb)])), CUL["street_ft"]))
+                    bulbs.append(sp2loc(Point(x_from + dx * Lc, yb).buffer(R, quad_segs=16)))
+                lines.append((sp2loc(LineString([(xa + Lc, yb), (xb - Lc, yb)])), CUL["footpath_ft"]))
+            elif open_a or open_b:
+                x_from, dx = (xa, 1) if open_a else (xb, -1)
+                if span - R - 60 <= Lmax and span - R - 60 >= Lmin:
+                    Lc = span - R - 60
+                    lines.append((sp2loc(LineString([(x_from, yb), (x_from + dx * Lc, yb)])), CUL["street_ft"]))
+                    bulbs.append(sp2loc(Point(x_from + dx * Lc, yb).buffer(R, quad_segs=16)))
+                    x_end = xb + 10 if open_a else xa - 10
+                    lines.append((sp2loc(LineString([(x_from + dx * Lc, yb), (x_end, yb)])), CUL["footpath_ft"]))
+                else:
+                    lines.append((sp2loc(LineString([(xa - 10, yb), (xb + 10, yb)])), ws))
+            else:
+                lines.append((sp2loc(LineString([(xa - 10, yb), (xb + 10, yb)])), ws))
     B.streets(lines)
+    if bulbs:
+        g = unary_union(bulbs).intersection(B.L)
+        if B.reserved:
+            g = g.difference(unary_union(B.reserved))
+        B.road("local", "Cul-de-sac turning circles", g)
 
     # ---- everything else
     place_amenities(B, centre=sp2loc(Point(0, f * (hw + Dc / 2))).coords[0])
-    return B.finish(J, layout="spine (%s)" % ("axial" if axial else "T-junction"), avenue_y=Wsp)
+    return B.finish(J, layout="%s (%s)" % ("cul-de-sac" if cul else "spine", "axial" if axial else "T-junction"), avenue_y=Wsp)

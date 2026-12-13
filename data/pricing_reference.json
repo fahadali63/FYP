@@ -112,8 +112,22 @@
     }
   },
   "land_cost_per_kanal": {
-    "value": null,
-    "status": "OPEN: Fahad to supply raw land price per kanal for the chosen site (Raiwind Road / Multan Road / Ring Road corridor)."
+    "value": 2500000,
+    "range": [
+      1200000,
+      4000000
+    ],
+    "status": "PROXY until Fahad gets the site's own rate (mauza DC rate or a local dealer quote). Used only when the app's land price box is left empty.",
+    "basis": "Median of asking prices for open agricultural land on Bedian Road, Lahore (peri-urban, near DHA and Ring Road), Zameen listings seen 13 Dec 2026: 12, 15, 20, 30, 35, 40 lakh per kanal -> median 25 lakh.",
+    "sources": [
+      "https://www.zameen.com/Property/lahore_bedian_road_land_for_sale_on_bedian_road_lahore-54568685-378-2.html (12 lakh/kanal, Mauza Jaman)",
+      "https://www.zameen.com/Property/lahore_bedian_road_a_agricultural_land_of_1_kanal_in_rs_1500000-52573757-378-2.html (15 lakh/kanal)",
+      "https://www.zameen.com/Property/cantt_barki_road_8_kanal_agricultural_land_for_sale_on_bedian_road-52255316-8147-2.html (20 lakh/kanal)",
+      "https://www.zameen.com/Property/lahore_bedian_road_buying_a_agricultural_land_in_bedian_road-54136775-378-2.html (30 lakh, range 25 lakh to 1.5 cr by location)",
+      "https://www.zameen.com/Property/lahore_bedian_road_open_land_for_sale_in_bedian_road-52592337-378-2.html (35 lakh/kanal)",
+      "https://www.zameen.com/Property/lahore_bedian_road_open_land_for_sale_in_bedian_road-52592299-378-2.html (40 lakh/kanal)"
+    ],
+    "caveat": "Asking prices, not transactions; land facing a main road costs more. Sensitivity: every 10 lakh/kanal on a 272 kanal site moves profit by about Rs 27 cr."
   },
   "pricing_basis": "Plots are sold by actual area: revenue = (rate per marla / 225) x plot area in sq ft. Stretched plots earn more; there is no fixed price per plot."
 }

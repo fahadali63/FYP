@@ -1,0 +1,41 @@
+LAYOUT PLAN: spine, west, 5:30,8:25,10:25,20:20 (272.3 kanal)
+Private housing scheme (100 to <300 kanal)
+
+Residential plots                                             100.4 K   36.9%
+Commercial (shops)                                             12.3 K    4.5%
+Parks & open space                                             56.5 K   20.7%
+Institutional (school, college)                                 3.4 K    1.2%
+Health (hospital)                                               0.0 K    0.0%
+Religious & community (mosques)                                 4.5 K    1.7%
+Utilities & admin (grid, disposal, waste, water, office)        5.3 K    1.9%
+Graveyard                                                       6.5 K    2.4%
+Roads, roundabouts & parking                                   80.3 K   29.5%
+Unallocated edges                                               3.4 K    1.2%
+
+Plots: {5: 63, 8: 70, 10: 62, 20: 24}, total 219, commercial 20
+
+[PASS] Open space 20.7% (min 7%)
+[PASS] Graveyard 2.4% (min 2%)
+[PASS] Commercial 4.5% (max 5%)
+[PASS] Public buildings 4.8% (2% to 10%)
+[PASS] Main boulevard 80 ft (min 80 ft)
+[PASS] Internal roads 30 to 60 ft (min 30 ft)
+[PASS] Largest plot 1 kanal (max 2 kanal)
+[PASS] 3 to 5 marla plots 29% (min 10%)
+[PASS] Place of worship provided (Rule 10(1)(b)(vi))
+[PASS] Solid waste site 12.4 marla (min 10 marla)
+[PASS] Society office site 21 marla (min 10 marla)
+[PASS] Grid station site 2.1 kanal (as the agency requires)
+[PASS] Parking 30 ft in front of commercial (min 30 ft)
+[PASS] Plots without road frontage: 0
+
+PROFIT (scenario: peri_urban_test, premiums: sourced (Lahore market practice, Dec 2026 check))
+Residential sales        Rs 107.3 crore
+  + premiums             Rs 3.1 crore
+Commercial sales         Rs 20.5 crore
+  + premiums             Rs 2.2 crore
+Revenue                  Rs 133.1 crore
+Development cost         Rs 51.9 crore  (Rs 19.1 lakh per gross kanal)
+Land cost                Rs 68.1 crore  (proxy 25 lakh/kanal, set the real rate)
+Profit                   Rs 13.1 crore  (margin 9.8 %, ROI 10.9 %)
+Premium plots: 19 corner, 40 park-facing, 0 on the main boulevard

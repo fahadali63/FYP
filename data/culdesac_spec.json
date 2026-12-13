@@ -1,0 +1,50 @@
+{
+  "_README": "Cul-de-sac (dead-end street) spec used by the culdesac generator. The LDA Private Housing Schemes Rules 2014 (amended 2017) and the LDA PHS Regulations 2021 draft set no cul-de-sac standard, so the values below follow published codes elsewhere and are marked as design assumptions until an LDA planner confirms them.",
+  "status": "design assumption from reference codes (no LDA standard found)",
+  "design_values": {
+    "max_length_ft": 400,
+    "bulb_radius_ft": 45,
+    "street_ft": 30,
+    "max_plots_served": 20,
+    "min_length_ft": 120,
+    "allowed_from": [
+      "spine / collector 60 ft",
+      "local streets 30-40 ft"
+    ],
+    "not_allowed_from": [
+      "main boulevard (Rule 10 major road)",
+      "roundabout"
+    ],
+    "notes": [
+      "Only on residential local streets; never for commercial, public building or graveyard access.",
+      "Turning circle must be visible from the mouth of the street.",
+      "Plots round the bulb get irregular wedge shapes; they count under the odd-size allowance (Reg 10(5) draft 2021: up to 10% of plots).",
+      "Chamfer rule (Rule 9(e)) still applies where the stub meets the spine.",
+      "Back-to-back closes are joined by a 10 ft pedestrian footpath along the old street line (Radburn-style), so blocks stay rectangular and residents can walk through without cars."
+    ],
+    "footpath_ft": 10
+  },
+  "sources": [
+    {
+      "what": "LDA PHS Regulations 2021 Draft VII: no cul-de-sac clause; front to depth 1:1.5 to 1:2.5, up to 10% odd sizes (Reg 10(5)); internal roads min 30 ft",
+      "url": "https://lda.gop.pk/website/images/LDA_PHS_Reglation_Draft_VII_2021.pdf"
+    },
+    {
+      "what": "Delaware DOT subdivision manual: dead-end streets 500 to 1000 ft, no more than about 20 homes per dead end, cul-de-sac right-of-way radius 50 ft, paving radius 38 ft",
+      "url": "https://deldot.gov/Publications/archived/subdivisions/pdfs/sec-10.pdf"
+    },
+    {
+      "what": "Norfolk NE city code 23-55: cul-de-sac generally not over 400 ft, turnaround outside radius at least 60 ft",
+      "url": "https://norfolkne.gov/citycode/sections/Chapter%2023/Chapter%2023%20Section%2055.htm"
+    },
+    {
+      "what": "Mauritius residential roads guidance (2004): cul-de-sac normally max 150 m",
+      "url": "https://www.scribd.com/document/482319529/resroads-pdf"
+    },
+    {
+      "what": "MP Bhumi Vikas Rules 1984 s.43: cul-de-sacs 150-275 m with turning space min 81 sq m, no side under 9 m",
+      "url": "https://future.indiankanoon.org/doc/128205192/"
+    }
+  ],
+  "why_these_values": "400 ft is the shortest common limit among the codes found, which suits small Lahore plot frontages (25-50 ft) and keeps each close to about 16-20 plots. A 45 ft radius (90 ft circle) sits between the 38 ft paving radius and the 50 ft ROW radius in the Delaware manual, sized for a 30 ft street, a car and a refuse vehicle turning."
+}

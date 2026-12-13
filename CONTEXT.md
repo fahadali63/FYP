@@ -335,3 +335,14 @@ Full notes in `docs/reference_layouts.md`. The short version:
 - 2026-12-13 (03:40): Prototype v2 after Fahad's review: rectangular civic centre with specific parcels, compact roundabout, graveyard as one parcel, grid station separate in a far-end utilities cluster, society office at entrance, Test Area entrance west. Serene site 588 plots (beats 571 / 501), Test Area 141 plots (narrow-site problem logged).
 - 2026-12-13 (04:30, Turab): Built `src/fyp/` (site loader for KML / KMZ / GeoJSON, engine wrapper, profit with premiums and layout-based dev cost, DXF / PDF / CSV exports, optimizer over entrance sides and plot mixes), `app.py` (Streamlit: sample or uploaded site, one option or compare, downloads), `requirements.txt`, `README.md`, `tests/test_engine.py` (4 passing). Still open for Turab: narrow-site layout and road share (Test Area), cul-de-sac and loop generators (waiting on Fahad's cul-de-sac spec), radial plot rings, design score (waiting on Fahad's checklist), demo video.
 - 2026-12-13 (05:35, Turab): Added the spine, loop and radial generators (`src/fyp/generators/`) with a shared amenity placer, plot stretching, and the optimizer over layout x entrance x plot mix (app updated). Fixed the re-fill bug in `prototype/plan.py`. Test Area: 219 plots with the spine layout (was 141), roads 29.5 %, all 14 checks pass for every layout on both sites. Backup demo video in `docs/demo/`. Tests: 6 passing. Waiting on Fahad: cul-de-sac spec (for the cul-de-sac generator), design score checklist (for ranking by design), land price, premium sources, review of the new layouts.
+
+## 11. Update 13 Dec 2026 (Fahad's remaining tasks)
+- Specs written: `docs/specs.md` (plot set and mix, road hierarchy, placement rules, cul-de-sac spec).
+- Premiums now sourced (Park View City, Safari Garden): `data/premiums.json`.
+- Land price proxy 25 lakh/kanal (Bedian Road agricultural land median, Zameen Dec 2026) in `data/pricing_reference.json`; used when the app's land box is empty. Fahad to replace with the site's mauza rate.
+- Cul-de-sac spec `data/culdesac_spec.json` (no LDA clause exists; 400 ft max, 45 ft turning circle, 10 ft footpath links). New layout `culdesac` in the generator.
+- Design score (0-100, weighted checklist) in `src/fyp/score.py`; optimizer can rank by profit, score or balanced.
+- Planning review of all layouts on both sites with issue list: `docs/planning_review.md`. Sheets, DXF, PDF, CSV in `docs/results/`.
+- Serene site: spine 714 plots (score 78.8), cul-de-sac 571, vs human Serene 571 and Nafeeshan 501. Test Area best: spine 219 plots.
+- FA Avenue plot schedule recheck: total shows 1,174 plots but 10 M (1,174) + 7 M (891) = 2,065; 891 seven-marla plots need about 32 acres, sheet gives 12.8 acres (fits about 350). Parks 5.4 %, below the 7 % LDA minimum.
+- Open: fix excess green (issue 1) and low commercial (issue 3); flats check; slides and viva Q&A.

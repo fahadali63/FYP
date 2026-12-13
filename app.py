@@ -64,7 +64,8 @@ with st.sidebar:
     st.header("4. Generate")
     mode = st.radio("Mode", ["One option", "Compare options"], horizontal=True)
     LAY_NAMES = {"hierarchy": "Hierarchy (civic centre, roundabout)", "spine": "Spine (narrow / long sites)",
-                 "loop": "Loops (follow the boundary)", "radial": "Radial (rings round a park)"}
+                 "loop": "Loops (follow the boundary)", "radial": "Radial (rings round a park)",
+                 "culdesac": "Cul-de-sac clusters (spine + dead-end closes)"}
     if mode == "Compare options":
         cmp_layouts = st.multiselect("Layout types", EN.LAYOUTS, EN.LAYOUTS, format_func=LAY_NAMES.get)
         cmp_sides = st.multiselect("Entrance sides to try", sides, [default_side] if not use_fixed else [])
@@ -141,7 +142,7 @@ with right:
     st.markdown("**Profit**")
     st.code("\n".join(PF.report_lines(o.money)), language=None)
     if not o.money["land_cost_known"]:
-        st.warning("Land price not set, so profit is before land cost.")
+        st.warning("Land price not set, so profit uses the peri-urban proxy of %.0f lakh per kanal (data/pricing_reference.json). Enter the real rate." % (o.money["land_cost_per_kanal"] / 1e5))
     if o.money["premiums_status"] == "placeholder":
         st.caption("Premiums are placeholders until Fahad's reference price lists arrive.")
 

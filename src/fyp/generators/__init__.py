@@ -6,4 +6,5 @@ GENERATORS = {
     "spine": spine.generate,
     "loop": loop.generate,
     "radial": radial.generate,
+    "culdesac": lambda site, ent, rl, mix, opts=None: spine.generate(site, ent, rl, mix, dict(opts or {}, culdesac=True)),
 }

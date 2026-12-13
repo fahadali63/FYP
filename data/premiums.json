@@ -1,17 +1,33 @@
 {
-  "_README": "PLACEHOLDER premiums on the base plot price. Not yet sourced. Fahad will attach reference files (society price lists); replace these values from them and record the source per line.",
-  "status": "placeholder",
+  "_README": "Premiums on the base plot price, from published Lahore society payment plans (Zameen area guides). Market practice, not an LDA rule. Premiums add and are capped at max_combined.",
+  "status": "sourced (Lahore market practice, Dec 2026 check)",
   "residential": {
-    "corner": 0.10,
-    "park_facing": 0.10,
-    "main_boulevard_facing": 0.10,
-    "corner_and_park_facing": 0.20,
+    "corner": 0.1,
+    "park_facing": 0.1,
+    "main_boulevard_facing": 0.1,
+    "corner_and_park_facing": 0.2,
     "max_combined": 0.25
   },
   "commercial": {
     "main_road_frontage": 0.15,
-    "corner": 0.10
+    "corner": 0.1
   },
+  "sources": [
+    {
+      "society": "Park View City Lahore",
+      "rule": "10% extra for corner, park-facing and main boulevard plots",
+      "url": "https://www.zameen.com/area-guides/park-view-villas-lahore/"
+    },
+    {
+      "society": "Safari Garden Housing Scheme (Raiwind Road)",
+      "rule": "10% for corner or park-facing on 80 and 60 ft roads; 15% for facing the 150 ft boulevard; 25% for corner on the 150 ft boulevard",
+      "url": "https://www.zameen.com/area-guides/lahore/safari-garden-housing-scheme-9998/"
+    }
+  ],
+  "assumptions": [
+    "commercial main_road_frontage 0.15 follows the Safari Garden 15% boulevard-facing premium",
+    "max_combined 0.25 follows the Safari Garden 25% corner + boulevard ceiling"
+  ],
   "rules": [
     "Premiums stack by adding, capped at max_combined.",
     "A plot is park_facing if its front edge touches a road that touches a park.",

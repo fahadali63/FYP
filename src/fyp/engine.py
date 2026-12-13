@@ -18,6 +18,7 @@ import plan as PLN                 # noqa: E402  prototype/plan.py
 from fpro import rules as R        # noqa: E402  claude duet/FPro/fpro/rules.py
 
 from . import profit as PF
+from . import score as SC
 from . import stretch as ST
 from .generators import GENERATORS
 
@@ -73,6 +74,7 @@ class Option:
     money: dict = field(default_factory=dict)      # profit.evaluate() result
     layout: str = "hierarchy"
     stretch: dict = field(default_factory=dict)
+    score: dict = field(default_factory=dict)       # score.evaluate() result
 
     @property
     def compliant(self):
@@ -99,6 +101,7 @@ class Option:
             "revenue (Rs cr)": round(self.money.get("revenue", 0) / 1e7, 1),
             "profit (Rs cr)": round(self.money.get("profit", 0) / 1e7, 1),
             "margin %": round(self.money.get("margin_pct", 0), 1),
+            "design score": self.score.get("total", 0),
         }
 
 
@@ -119,4 +122,6 @@ def generate(site, entrance="west", mix=DEFAULT_MIX, scenario=None, land_cost_pe
     opt = Option(name or "%s, %s, %s" % (layout, side, mix), side, mix, D, P, rows, cat_area, chk,
                  layout=layout, stretch=st)
     opt.money = PF.evaluate(opt, scenario=scenario, land_cost_per_kanal=land_cost_per_kanal)
+    opt.design.meta.setdefault("commercial_max", rl.tier_for(D.meta["kanal"])["commercial_max"])
+    opt.score = SC.evaluate(opt)
     return opt
