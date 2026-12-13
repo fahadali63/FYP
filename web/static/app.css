@@ -166,7 +166,7 @@ a.node:hover{background:#eef3ff}
 @media (max-width:900px){.minimap{position:fixed;left:16px}}
 
 /* dialogs */
-.dlg{border:0;border-radius:28px;padding:0;width:min(1100px,94vw);max-height:92vh;background:#fff;color:var(--ink)}
+.dlg{border:0;border-radius:28px;padding:0;width:min(1320px,96vw);max-height:92vh;background:#fff;color:var(--ink)}
 .dlg::backdrop{background:rgba(22,24,29,.45)}
 .dlg.small{width:min(420px,94vw)}
 .dlg-h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 14px 22px;border-bottom:1px solid var(--line)}
@@ -180,7 +180,7 @@ a.node:hover{background:#eef3ff}
 .tip{position:absolute;pointer-events:none;background:var(--dark);color:#fff;border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.35;max-width:220px}
 .table-box{overflow:auto;max-height:65vh}
 table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 thead th{position:sticky;top:0;background:#fff;color:var(--ink2);font-weight:500}
 tbody tr{cursor:pointer}tbody tr:hover{background:#eef3ff}
