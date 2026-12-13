@@ -3,7 +3,7 @@
 Single source of truth for Fahad, Turab and any Claude session working on this repo.
 Read this first. At the end of every work session, add a line to the **Session log** and commit.
 
-Last updated: 13 Dec 2026 (04:30 PKT)
+Last updated: 13 Dec 2026 (05:35 PKT)
 
 ---
 
@@ -127,13 +127,45 @@ On the Serene land the generator now beats both human plans on plot count with m
 
 The Test Area margin is low because only 21 % of it is plots (narrow-site problem, §5.1). Land price is still the biggest missing input.
 
+### 5.3 Layout generators (13 Dec, Turab's tasks)
+`src/fyp/generators/`. Each draws only the road skeleton; `base.py` places everything else the same way for all of them: graveyard (reserved first where needed) and the utilities cluster at the far end, society office at the entrance, central park, jamia mosque and school at the centre, then neighbourhood parks and mosques spread out, primary schools and a hospital in large schemes. Parcels are cut from blocks after the streets, so no road crosses a graveyard or park. Commercial always has 30 ft parking in front.
+
+| Layout | Idea | Best for |
+|---|---|---|
+| `hierarchy` | prototype v2 (`prototype/designer.py`): civic centre round a roundabout, four sectors | wide, compact sites |
+| `spine` | 60 ft spine along the long axis; boulevard meets it at a roundabout (or is the spine when the entrance is on a short side); civic block mosque / central park / school facing the roundabout; plot rows parallel to the spine | **narrow or long sites (the Test Area)** |
+| `loop` | concentric loops one plot depth inside the boundary, straight sides with rounded corners, connectors along corner bisectors; street grid in a large core | regular sites; weak on jagged boundaries |
+| `radial` | octagonal central park, octagonal ring roads, 8 radials through the corners (+ mid radials far out), bigger plots on inner rings | showcase / premium sectors |
+
+**Plot stretching** (`src/fyp/stretch.py`): leftover slivers join the plot next to them when the merged plot is still a sensible shape; the class is relabelled by area (largest standard size, less 5 %, that fits).
+**Bug fixed in `prototype/plan.py`:** leftover pieces used to be turned into green and then the whole plan was filled again, which reshaped blocks and lost plots (the white holes inside green areas on earlier sheets). Now the first fill is kept.
+
+**Results (balanced mix, test prices, placeholder premiums, profit before land):**
+
+| Site | Layout | Plots | Per kanal | Residential | Roads | Parks | LDA | Profit |
+|---|---|---|---|---|---|---|---|---|
+| Test Area | hierarchy | 144 | 0.53 | 22.6 % | 35.5 % | 24.3 % | 14 / 14 | Rs 24.0 cr |
+| Test Area | **spine** | **219** | **0.80** | **36.9 %** | **29.5 %** | 20.7 % | 14 / 14 | **Rs 81.1 cr** |
+| Test Area | loop | 183 | 0.67 | 27.7 % | 36.9 % | 25.2 % | 14 / 14 | Rs 42.9 cr |
+| Test Area | radial | 164 | 0.60 | 31.3 % | 34.2 % | 25.2 % | 14 / 14 | Rs 46.2 cr |
+| Serene site | hierarchy | 598 | 0.94 | 37.0 % | 31.7 % | 16.2 % | 14 / 14 | Rs 180.3 cr |
+| Serene site | **spine** | **618** | 0.97 | 38.5 % | 31.7 % | 15.0 % | 14 / 14 | **Rs 215.5 cr** |
+| Serene site | loop | 270 | 0.42 | 18.7 % | 41.5 % | 26.7 % | 14 / 14 | Rs 40.7 cr |
+| Serene site | radial | 485 | 0.76 | 36.2 % | 30.9 % | 21.0 % | 14 / 14 | Rs 177.7 cr |
+
+Humans on the Serene site: 571 (Serene), 501 (Nafeeshan). Best Test Area option from the optimizer (16 options, 20 s): spine with the upmarket mix, Rs 94.1 cr; spine with small plots gives 255 plots.
+The narrow-site problem of §5.1 is solved by the spine layout (road share 29.5 %, target was 30 to 32 %). **Still open:** parks run 15 to 25 % because angled edge strips become green (more than the 7 % minimum, so it costs profit); plots per kanal (0.8) is below the LDA 2015+ median of 1.57, mainly because of that green and our 1 kanal share; the loop layout is weak on jagged boundaries.
+
+**Demo video (backup):** `docs/demo/FYP_demo_backup.mp4` (1:54), recorded with `tools/record_demo.py` (Playwright on a local `streamlit run app.py`). The satellite map tile in the video is blank only because the recording machine had no internet access to the map tiles.
+
 ### Repo layout
 ```
 CONTEXT.md            this file
 README.md             how to run
 app.py                Streamlit app
 requirements.txt
-src/fyp/              site, engine, profit, export, optimizer
+src/fyp/              site, engine, profit, export, optimizer, stretch
+src/fyp/generators/   base (amenities), spine, loop, radial
 prototype/            layout generator (hierarchy designer + plan + render)
 claude duet/FPro/     FPro plot engine used by prototype/plan.py
 data/                 rules, prices, premiums, sites (Fahad owns the content)
@@ -302,3 +334,4 @@ Full notes in `docs/reference_layouts.md`. The short version:
 - 2026-12-13 (03:00): Fahad rejected the FPro-style grid look. Built prototype v1 (`prototype/`): road hierarchy by Rule 10, civic core with roundabout, more parks and public / institutional land, LDA-style sheets for the Test Area (247 plots, 13/13 checks) and the Serene site (559 plots vs 571 human, 13/13 checks).
 - 2026-12-13 (03:40): Prototype v2 after Fahad's review: rectangular civic centre with specific parcels, compact roundabout, graveyard as one parcel, grid station separate in a far-end utilities cluster, society office at entrance, Test Area entrance west. Serene site 588 plots (beats 571 / 501), Test Area 141 plots (narrow-site problem logged).
 - 2026-12-13 (04:30, Turab): Built `src/fyp/` (site loader for KML / KMZ / GeoJSON, engine wrapper, profit with premiums and layout-based dev cost, DXF / PDF / CSV exports, optimizer over entrance sides and plot mixes), `app.py` (Streamlit: sample or uploaded site, one option or compare, downloads), `requirements.txt`, `README.md`, `tests/test_engine.py` (4 passing). Still open for Turab: narrow-site layout and road share (Test Area), cul-de-sac and loop generators (waiting on Fahad's cul-de-sac spec), radial plot rings, design score (waiting on Fahad's checklist), demo video.
+- 2026-12-13 (05:35, Turab): Added the spine, loop and radial generators (`src/fyp/generators/`) with a shared amenity placer, plot stretching, and the optimizer over layout x entrance x plot mix (app updated). Fixed the re-fill bug in `prototype/plan.py`. Test Area: 219 plots with the spine layout (was 141), roads 29.5 %, all 14 checks pass for every layout on both sites. Backup demo video in `docs/demo/`. Tests: 6 passing. Waiting on Fahad: cul-de-sac spec (for the cul-de-sac generator), design score checklist (for ranking by design), land price, premium sources, review of the new layouts.
