@@ -14,11 +14,21 @@ streamlit run app.py
 
 The app opens in the browser. Pick a sample site or upload a KML / KMZ traced in Google Earth, choose the entrance side and plot mix, press **Generate**. Pick a layout type (spine suits narrow sites). "Compare options" runs several layout types, entrances and plot mixes and ranks them (LDA pass first, then profit). Each option downloads as DXF, PDF report, plot schedule CSV and a text report.
 
+## New web frontend
+
+```bash
+python -m pip install -r requirements.txt
+uvicorn web.server:app --reload
+```
+
+Open http://127.0.0.1:8000. Node-flow view of the selected option (site, roads, land use, plots, LDA checks, exports), ranked option list, zoomable plan with plot tooltips, layer filters, plot search, compare table and DXF / PDF / CSV / TXT downloads. Icons: Lucide (vendored in `web/static/vendor`). Shortcuts: G generate, / search, J / K next or previous option, P plan, C compare.
+
 ## Code map
 
 | Path | What it does |
 |---|---|
 | `app.py` | Streamlit web app |
+| `web/` | New frontend: FastAPI API (`server.py`) and the static UI (`static/`) |
 | `src/fyp/site.py` | Loads KML, KMZ or GeoJSON, projects lon/lat to feet, area in kanal |
 | `src/fyp/engine.py` | `generate(site, entrance, mix)` → one option: layout, area statement, LDA checks, profit |
 | `src/fyp/profit.py` | Revenue by actual plot area x rate, corner / park-facing / boulevard premiums, development cost, land cost, profit |

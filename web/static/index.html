@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masterplan · Scheme generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ top bar ============ -->
+  <header class="topbar">
+    <div class="brand">Masterplan<span>.</span></div>
+    <label class="search">
+      <i data-lucide="search" aria-hidden="true"></i>
+      <span class="sr">Find a plot or land use</span>
+      <input id="search" type="search" placeholder="Find plot 112, mosque, park…" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+    <nav class="layers" aria-label="Map layers">
+      <button class="pill" data-layer="all" aria-pressed="true">All</button>
+      <button class="pill on" data-layer="roads" aria-pressed="true">Roads</button>
+      <button class="pill on" data-layer="plots" aria-pressed="true">Plots</button>
+      <button class="pill on" data-layer="commercial" aria-pressed="true">Commercial</button>
+      <button class="pill on" data-layer="parks" aria-pressed="true">Parks</button>
+      <button class="pill on" data-layer="civic" aria-pressed="true">Civic</button>
+      <button class="pill on" data-layer="utilities" aria-pressed="true">Utilities</button>
+    </nav>
+    <div class="rules-tag" title="Rules every option is checked against">LDA PHS 2014<br><small>amended 2017</small></div>
+  </header>
+
+  <div class="body">
+    <!-- ============ left column ============ -->
+    <aside class="side">
+      <section class="site-card" aria-labelledby="site-name">
+        <div class="site-top">
+          <span class="chip-ghost" id="site-tier">Loading site</span>
+          <label class="icon-btn light" title="Upload a KML, KMZ or GeoJSON">
+            <i data-lucide="upload" aria-hidden="true"></i>
+            <span class="sr">Upload a site</span>
+            <input id="upload" type="file" accept=".kml,.kmz,.geojson,.json" hidden>
+          </label>
+        </div>
+        <h1 id="site-name">Site</h1>
+        <p class="site-sub" id="site-sub">&nbsp;</p>
+        <div class="site-foot">
+          <label class="sr" for="sample">Sample site</label>
+          <select id="sample" class="select-dark"></select>
+          <svg id="site-outline" class="site-outline" viewBox="0 0 10 10" aria-hidden="true"></svg>
+        </div>
+      </section>
+
+      <section class="options" aria-labelledby="opt-h">
+        <div class="sec-head"><h2 id="opt-h">Options</h2><span id="opt-count" class="muted"></span></div>
+        <ol id="opt-list" class="opt-list" aria-live="polite"></ol>
+      </section>
+
+      <section class="run-card" aria-labelledby="run-h">
+        <div class="run-top">
+          <span class="round white"><i data-lucide="sliders-horizontal" aria-hidden="true"></i></span>
+          <h2 id="run-h">Generate</h2>
+        </div>
+
+        <fieldset class="field">
+          <legend>Layout types</legend>
+          <div id="layouts" class="chips"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Entrance</legend>
+          <div id="sides" class="seg" role="radiogroup"></div>
+          <label class="check" id="real-wrap" hidden><input type="checkbox" id="real"> Use the scheme's real entrance</label>
+        </fieldset>
+
+        <details class="more">
+          <summary><i data-lucide="chevron-right" aria-hidden="true"></i> Plot mix and prices</summary>
+          <label class="field-l">Plot mix <select id="mix"></select></label>
+          <label class="field-l">Sale prices <select id="scenario"></select></label>
+          <label class="field-l">Land price, lakh per kanal
+            <input id="land" type="number" min="0" step="5" placeholder="Leave empty if unknown" inputmode="decimal">
+          </label>
+        </details>
+
+        <button id="go" class="go" type="button"><i data-lucide="sparkles" aria-hidden="true"></i><span>Generate options</span></button>
+        <p class="hint">Press <kbd>G</kbd> to generate</p>
+      </section>
+    </aside>
+
+    <!-- ============ flow canvas ============ -->
+    <main class="canvas-wrap" aria-label="Selected option">
+      <div class="canvas" id="canvas">
+        <svg class="wires" id="wires" aria-hidden="true"></svg>
+
+        <!-- Stage: site -->
+        <div class="stage" data-stage="Site">
+          <div class="node" id="n-site" data-icon="map"><b>Site boundary</b><small id="v-site">–</small></div>
+          <div class="node muted-node" id="n-ent" data-from="n-site" data-icon="log-in"><b>Entrance</b><small id="v-ent">–</small></div>
+          <div class="node" id="n-tier" data-from="n-site" data-icon="scale"><b>Rule tier</b><small id="v-tier">–</small></div>
+        </div>
+
+        <!-- Stage: roads -->
+        <div class="stage" data-stage="Roads">
+          <div class="node" id="n-major" data-from="n-ent" data-icon="milestone"><b>Main boulevard</b><small id="v-major">–</small></div>
+          <div class="node muted-node" id="n-coll" data-from="n-major" data-icon="git-fork"><b>Collector roads</b><small id="v-coll">–</small></div>
+          <div class="node muted-node" id="n-local" data-from="n-coll" data-icon="route"><b>Local streets</b><small id="v-local">–</small></div>
+          <div class="node" id="n-roads" data-from="n-tier" data-icon="percent"><b>Roads &amp; parking</b><small id="v-roads">–</small></div>
+        </div>
+
+        <!-- Stage: land use -->
+        <div class="stage stage-big" data-stage="Land use">
+          <div class="card mix-card" id="n-landuse" data-from="n-major">
+            <div class="card-h"><span class="round blue"><i data-lucide="layers" aria-hidden="true"></i></span><b>Land use statement</b></div>
+            <div class="bar" id="lu-bar" role="img" aria-label="Land use shares"></div>
+            <ul class="legend" id="lu-legend"></ul>
+          </div>
+
+          <div class="hero" id="n-hero" data-from="n-roads">
+            <div class="hero-top">
+              <span class="round white"><i data-lucide="land-plot" aria-hidden="true"></i></span>
+              <span class="ghost-pill" id="hero-rank">#1 of 0</span>
+            </div>
+            <h3 id="hero-name">No option yet</h3>
+            <p id="hero-sub" class="hero-sub">Generate to see a layout</p>
+            <div class="hero-actions">
+              <button class="round white" id="act-checks" title="LDA checks"><i data-lucide="shield-check" aria-hidden="true"></i><span class="sr">Jump to LDA checks</span></button>
+              <button class="round white" id="act-plan" title="Open plan"><i data-lucide="maximize-2" aria-hidden="true"></i><span class="sr">Open the full plan</span></button>
+              <button class="round white" id="act-pdf" title="PDF report"><i data-lucide="file-text" aria-hidden="true"></i><span class="sr">Download PDF report</span></button>
+            </div>
+          </div>
+
+          <div class="dark-stack">
+            <button class="dark-card plan-card" id="n-plan" data-from="n-hero" type="button" aria-label="Open the full plan">
+              <svg id="thumb" class="thumb" aria-hidden="true"></svg>
+              <span class="dark-time" id="plan-plots-label">plots</span>
+              <span class="big"><em id="plan-plots">–</em><small>Residential<br>plots</small></span>
+              <span class="corner"><i data-lucide="arrow-up-right" aria-hidden="true"></i></span>
+            </button>
+            <div class="dark-card money-card" id="n-money" data-from="n-hero">
+              <span class="dark-time" id="money-scn">profit</span>
+              <span class="big"><em id="money-profit">–</em><small>Rs crore<br>profit</small></span>
+              <span class="money-sub" id="money-sub"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage: plots -->
+        <div class="stage" data-stage="Plots">
+          <div class="node" id="n-res" data-from="n-plan" data-icon="house"><b>Residential</b><small id="v-res">–</small></div>
+          <div class="node" id="n-com" data-from="n-landuse" data-icon="store"><b>Commercial</b><small id="v-com">–</small></div>
+          <div class="node muted-node" id="n-corner" data-from="n-res" data-icon="square-dashed-top-solid"><b>Corner plots</b><small id="v-corner">–</small></div>
+          <div class="node muted-node" id="n-park" data-from="n-money" data-icon="trees"><b>Park facing</b><small id="v-park">–</small></div>
+          <div class="sizes" id="n-sizes" data-from="n-res" aria-label="Plots by size"></div>
+        </div>
+
+        <!-- Stage: checks -->
+        <div class="stage" data-stage="LDA checks" id="checks-stage">
+          <div class="node score-node" id="n-score" data-from="n-com" data-icon="shield-check"><b id="v-score">–</b><small>checks passed</small></div>
+          <ul class="checks" id="checks"></ul>
+        </div>
+
+        <!-- Stage: export -->
+        <div class="stage" data-stage="Export">
+          <a class="node" id="n-dxf" data-from="n-score" data-icon="pen-tool" data-fmt="dxf" href="#"><b>DXF</b><small>AutoCAD, layer per land use</small></a>
+          <a class="node" id="n-pdf" data-from="n-score" data-icon="file-text" data-fmt="pdf" href="#"><b>PDF report</b><small>Sheet, statement, profit</small></a>
+          <a class="node muted-node" id="n-csv" data-from="n-score" data-icon="table" data-fmt="csv" href="#"><b>Plot schedule</b><small>CSV</small></a>
+          <a class="node muted-node" id="n-txt" data-from="n-score" data-icon="file" data-fmt="txt" href="#"><b>Text report</b><small>TXT</small></a>
+        </div>
+      </div>
+
+      <!-- empty / loading overlay -->
+      <div class="overlay" id="overlay" hidden>
+        <div class="overlay-box">
+          <span class="spinner" aria-hidden="true"></span>
+          <p id="overlay-text" aria-live="polite">Laying out the scheme…</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- floating minimap -->
+  <div class="minimap">
+    <button class="mini-plan" id="mini" type="button" aria-label="Open the full plan"><svg id="mini-svg" aria-hidden="true"></svg></button>
+    <div class="mini-tools">
+      <button class="round dark" id="mini-fit" title="Open plan"><i data-lucide="scan" aria-hidden="true"></i><span class="sr">Open the full plan</span></button>
+      <button class="round blue" id="mini-compare" title="Compare options"><i data-lucide="columns-3" aria-hidden="true"></i><span class="sr">Compare options</span></button>
+      <button class="round dark" id="mini-help" title="Shortcuts"><i data-lucide="keyboard" aria-hidden="true"></i><span class="sr">Keyboard shortcuts</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- plan viewer -->
+<dialog id="plan-dlg" class="dlg plan-dlg" aria-labelledby="plan-dlg-h">
+  <header class="dlg-h">
+    <h2 id="plan-dlg-h">Plan</h2>
+    <div class="dlg-tools">
+      <button class="icon-btn" id="zoom-in" title="Zoom in"><i data-lucide="zoom-in" aria-hidden="true"></i><span class="sr">Zoom in</span></button>
+      <button class="icon-btn" id="zoom-out" title="Zoom out"><i data-lucide="zoom-out" aria-hidden="true"></i><span class="sr">Zoom out</span></button>
+      <button class="icon-btn" id="zoom-fit" title="Fit"><i data-lucide="scan" aria-hidden="true"></i><span class="sr">Fit to screen</span></button>
+      <button class="icon-btn" data-close title="Close"><i data-lucide="x" aria-hidden="true"></i><span class="sr">Close</span></button>
+    </div>
+  </header>
+  <div class="plan-stage" id="plan-stage"><svg id="plan-svg"></svg><div class="tip" id="tip" hidden></div></div>
+  <p class="dlg-foot muted">Scroll to zoom, drag to pan. Hover a plot for its size and premiums.</p>
+</dialog>
+
+<!-- compare -->
+<dialog id="cmp-dlg" class="dlg" aria-labelledby="cmp-h">
+  <header class="dlg-h"><h2 id="cmp-h">Compare options</h2>
+    <button class="icon-btn" data-close title="Close"><i data-lucide="x" aria-hidden="true"></i><span class="sr">Close</span></button></header>
+  <div class="table-box"><table id="cmp-table"></table></div>
+  <p class="dlg-foot muted">Ranked by: passes every LDA check, then profit, then plot count. Click a row to open it.</p>
+</dialog>
+
+<!-- shortcuts -->
+<dialog id="help-dlg" class="dlg small" aria-labelledby="help-h">
+  <header class="dlg-h"><h2 id="help-h">Shortcuts</h2>
+    <button class="icon-btn" data-close title="Close"><i data-lucide="x" aria-hidden="true"></i><span class="sr">Close</span></button></header>
+  <dl class="keys">
+    <dt><kbd>G</kbd></dt><dd>Generate options</dd>
+    <dt><kbd>/</kbd></dt><dd>Find a plot or land use</dd>
+    <dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next or previous option</dd>
+    <dt><kbd>P</kbd></dt><dd>Open the plan</dd>
+    <dt><kbd>C</kbd></dt><dd>Compare options</dd>
+    <dt><kbd>Esc</kbd></dt><dd>Close a window</dd>
+  </dl>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="assertive"></div>
+
+<script src="/static/vendor/lucide.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
