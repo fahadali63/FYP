@@ -63,10 +63,14 @@ with st.sidebar:
 
     st.header("4. Generate")
     mode = st.radio("Mode", ["One option", "Compare options"], horizontal=True)
+    LAY_NAMES = {"hierarchy": "Hierarchy (civic centre, roundabout)", "spine": "Spine (narrow / long sites)",
+                 "loop": "Loops (follow the boundary)", "radial": "Radial (rings round a park)"}
     if mode == "Compare options":
+        cmp_layouts = st.multiselect("Layout types", EN.LAYOUTS, EN.LAYOUTS, format_func=LAY_NAMES.get)
         cmp_sides = st.multiselect("Entrance sides to try", sides, [default_side] if not use_fixed else [])
-        cmp_mixes = st.multiselect("Plot mixes to try", list(OP.MIX_PRESETS), list(OP.MIX_PRESETS))
+        cmp_mixes = st.multiselect("Plot mixes to try", list(OP.MIX_PRESETS), ["balanced"])
     else:
+        layout = st.selectbox("Layout type", EN.LAYOUTS, 1, format_func=LAY_NAMES.get)
         side = st.selectbox("Entrance side", sides, sides.index(default_side), disabled=use_fixed)
     go = st.button("Generate", type="primary", width="stretch")
 
@@ -95,18 +99,16 @@ if go:
     with st.spinner("Laying out the scheme..."):
         if mode == "One option":
             ent = fixed_entrance if use_fixed else side
-            opts = [EN.generate(site, ent, mix, scenario, land, name="%s entrance" % (side if not use_fixed else "real"))]
+            opts = [EN.generate(site, ent, mix, scenario, land, layout=layout,
+                                name="%s, %s entrance" % (layout, side if not use_fixed else "real"))]
             errs = []
         else:
             bar = st.progress(0.0)
             mixes = {k: OP.MIX_PRESETS[k] for k in cmp_mixes} if cmp_mixes else {"custom": mix}
-            run_sides = list(cmp_sides)
+            run_sides = list(cmp_sides) + ([fixed_entrance] if use_fixed else [])
             opts, errs = OP.run(site, run_sides or [default_side], mixes, scenario, land,
-                                progress=lambda i, n, t: bar.progress(i / n, text=t))
-            if use_fixed:
-                for mname, m in mixes.items():
-                    opts.append(EN.generate(site, fixed_entrance, m, scenario, land, name="real entrance, %s" % mname))
-                opts.sort(key=lambda o: (not o.compliant, -o.money["profit"], -o.plots))
+                                progress=lambda i, n, t: bar.progress(i / n, text=t),
+                                layouts=cmp_layouts or None)
             bar.empty()
     st.session_state["opts"] = opts
     st.session_state["errs"] = errs

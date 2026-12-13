@@ -55,8 +55,10 @@ def long_axis_entrance(site):
     return (best.x, best.y)
 
 
-def run(site, entrance, rules, mix="5:30,8:25,10:25,20:20", sector_sizes=None, opts=None):
-    D = DS.design(site, entrance, rules, sector_sizes, opts)
+def run(site, entrance, rules, mix="5:30,8:25,10:25,20:20", sector_sizes=None, opts=None, D=None):
+    """D: a ready Design from another generator (src/fyp/generators); default is the hierarchy designer."""
+    if D is None:
+        D = DS.design(site, entrance, rules, sector_sizes, opts)
     mixl = R.parse_mix(mix, rules)
     orig = PL.build_roads
     PL.build_roads = lambda s, cl, W: {k: v.intersection(s) for k, v in D.roads.items()}
@@ -77,10 +79,11 @@ def run(site, entrance, rules, mix="5:30,8:25,10:25,20:20", sector_sizes=None, o
             if g.area >= 2250 and not core.is_empty:
                 extra.append(g)
         if extra:
+            # keep the first plot fill (filling again reshapes blocks and loses plots, 13 Dec fix);
+            # just record the leftover pieces as green
             for g in extra:
                 D.zones.append(("park", "park", "Green", g))
-                zones.setdefault("park", []).append(list(g.exterior.coords))
-            P = PL.plan(pts, rules, mixl, {"major": [[(0, 0), (1, 1)]]}, widths=widths, zones=zones)
+                P.zones.setdefault("park", []).append(g)
     finally:
         PL.build_roads = orig
     return D, P

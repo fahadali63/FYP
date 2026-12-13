@@ -32,9 +32,26 @@ def test_exports_are_valid():
     assert EX.to_csv(o).count(b"\n") == o.plots + len(o.plan.commercial_plots) + 1
 
 
+def test_every_layout_passes_lda_on_both_sites():
+    sites = [(TEST_AREA, "west"),
+             (os.path.join(REPO, "data", "sites", "serene_nafeeshan_site.geojson"), (2110.0, 1360.0))]
+    for path, ent in sites:
+        s = load_site(path)
+        for lay in EN.LAYOUTS:
+            o = EN.generate(s, ent, layout=lay)
+            assert o.compliant, (path, lay, [t for ok, t in o.checks if not ok])
+            assert o.plots > 100, (path, lay, o.plots)
+
+
+def test_spine_beats_hierarchy_on_narrow_test_area():
+    s = load_site(TEST_AREA)
+    assert EN.generate(s, "west", layout="spine").plots > 1.3 * EN.generate(s, "west").plots
+
+
 def test_optimizer_ranks_compliant_first():
     opts, _ = OP.run(load_site(TEST_AREA), ["west"], {"balanced": OP.MIX_PRESETS["balanced"],
-                                                      "upmarket": OP.MIX_PRESETS["upmarket"]})
+                                                      "upmarket": OP.MIX_PRESETS["upmarket"]},
+                     layouts=["hierarchy", "spine"])
     flags = [o.compliant for o in opts]
     assert flags == sorted(flags, reverse=True)
 

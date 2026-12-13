@@ -18,10 +18,13 @@ import plan as PLN                 # noqa: E402  prototype/plan.py
 from fpro import rules as R        # noqa: E402  claude duet/FPro/fpro/rules.py
 
 from . import profit as PF
+from . import stretch as ST
+from .generators import GENERATORS
 
 RULES_PATH = os.path.join(REPO, "data", "lda_phs_2014.json")
 SIDES = {"north": (0, 1), "south": (0, -1), "east": (1, 0), "west": (-1, 0)}
 DEFAULT_MIX = "5:30,8:25,10:25,20:20"
+LAYOUTS = ["hierarchy"] + list(GENERATORS)     # hierarchy = prototype/designer.py
 
 _rules = None
 
@@ -68,6 +71,8 @@ class Option:
     cat_area: dict = field(default_factory=dict)   # sq ft per land use
     checks: list = field(default_factory=list)     # (ok, text)
     money: dict = field(default_factory=dict)      # profit.evaluate() result
+    layout: str = "hierarchy"
+    stretch: dict = field(default_factory=dict)
 
     @property
     def compliant(self):
@@ -81,6 +86,7 @@ class Option:
         pct = {lab: p for lab, _, p in self.rows}
         return {
             "option": self.name,
+            "layout": self.layout,
             "entrance": self.entrance_side,
             "plot mix": self.mix,
             "residential plots": self.plan.total_plots,
@@ -96,14 +102,21 @@ class Option:
         }
 
 
-def generate(site, entrance="west", mix=DEFAULT_MIX, scenario=None, land_cost_per_kanal=None, name=None):
-    """site: fyp.site.Site. entrance: 'north'/'south'/'east'/'west' or an (x, y) point in feet."""
+def generate(site, entrance="west", mix=DEFAULT_MIX, scenario=None, land_cost_per_kanal=None, name=None,
+             layout="hierarchy", opts=None, stretch=True):
+    """site: fyp.site.Site. entrance: 'north'/'south'/'east'/'west' or an (x, y) point in feet.
+    layout: 'hierarchy' or a key of generators.GENERATORS."""
     rl = rules()
     side = entrance if isinstance(entrance, str) else "custom"
     point = entrance_on_side(site.poly_ft, entrance) if isinstance(entrance, str) else tuple(entrance)
-    D, P = PLN.run(site.poly_ft, point, rl, mix=mix)
+    D = None
+    if layout != "hierarchy":
+        D = GENERATORS[layout](site.poly_ft, point, rl, R.parse_mix(mix, rl), opts)
+    D, P = PLN.run(site.poly_ft, point, rl, mix=mix, D=D)
+    st = ST.apply(P, rl) if stretch else {}
     rows, cat_area, _ = PLN.statement(D, P, rl)
     chk = PLN.checks(D, P, rl, cat_area)
-    opt = Option(name or "%s, %s" % (side, mix), side, mix, D, P, rows, cat_area, chk)
+    opt = Option(name or "%s, %s, %s" % (layout, side, mix), side, mix, D, P, rows, cat_area, chk,
+                 layout=layout, stretch=st)
     opt.money = PF.evaluate(opt, scenario=scenario, land_cost_per_kanal=land_cost_per_kanal)
     return opt
